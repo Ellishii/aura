@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Aura Style & Care</title>
+<style>
+:root{--bg:#EDEEEC;--sf:#fff;--ink:#15130F;--mut:#76736C;--ln:rgba(21,19,15,.1);--ac:#B4532A;--acs:color-mix(in srgb,var(--ac) 13%,#fff);--ok:#2F7A4F;--warn:#A8610F;--bad:#B3322F;--r1:30px;--r2:20px;--nav:84px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:color-mix(in srgb,var(--bg) 86%,#000);font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#app{max-width:430px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg);position:relative;display:flex;flex-direction:column;overflow:hidden}
+#app::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 105% -5%,color-mix(in srgb,var(--ac2) 55%,transparent) 0,transparent 46%),radial-gradient(circle at -10% 40%,color-mix(in srgb,var(--ac) 28%,transparent) 0,transparent 44%),radial-gradient(circle at 110% 88%,color-mix(in srgb,var(--ac2) 38%,transparent) 0,transparent 42%)}#view{position:relative;z-index:1;flex:1;overflow-y:auto;padding:22px 18px calc(var(--nav) + 28px);scrollbar-width:none}
+#view::-webkit-scrollbar{display:none}
+#view.in{animation:in .16s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-weight:700;font-size:34px;line-height:1.02;letter-spacing:-.035em;margin:0}
+h2{font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.02em;margin:28px 0 12px}
+h3{font-weight:600;font-size:15px;margin:0}
+p{margin:0}
+.m{color:var(--mut);font-size:13px;line-height:1.45}
+.sub{color:var(--mut);font-size:14px}.sub::first-letter{text-transform:uppercase}
+.ic{flex:none;display:block}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.bar{display:flex;align-items:center;gap:12px;margin:-4px 0 18px}
+.bar b{font-weight:700;font-size:22px;letter-spacing:-.025em}
+.rb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rb:active{transform:scale(.94)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15.5px;padding:0 24px;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ac{background:var(--ac)}
+.btn.o{background:var(--sf);color:var(--ink);min-height:50px;font-weight:500;font-size:14.5px}
+.btn.t{background:var(--acs);color:var(--ink);min-height:50px;font-weight:600}
+.btn.d{background:var(--sf);color:var(--bad);min-height:50px;font-weight:600}
+.link{background:none;border:0;color:var(--mut);cursor:pointer;padding:10px;font-weight:500}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}.row>.fx{flex:none;width:auto}
+.fl{display:block;margin-bottom:12px}
+.fl>span{display:block;font-size:13px;color:var(--mut);margin:0 0 6px 4px}
+input,select,textarea{width:100%;border:2px solid transparent;border-radius:18px;background:var(--sf);padding:14px 16px;font:inherit;font-size:15.5px;color:var(--ink);outline:none;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+textarea{resize:vertical;line-height:1.45}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}.chips::-webkit-scrollbar{display:none}
+.chips.w{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.chip{display:inline-flex;align-items:center;gap:6px;flex:none;border:0;background:var(--sf);border-radius:999px;padding:10px 16px;font-size:14px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--ac);color:#fff}
+.wk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}.wk::-webkit-scrollbar{display:none}
+.dy{flex:none;width:58px;border:0;background:var(--sf);border-radius:20px;padding:10px 0 11px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.dy small{font-size:12px;color:var(--mut)}.dy b{font-size:15px;font-weight:600}
+.dy .ic{color:var(--mut)}
+.dy.on{background:var(--ac)!important;color:#fff}.dy.on small,.dy.on .ic{color:#cfcdc7}
+.dy.td small::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac2);margin-left:4px;vertical-align:middle}
+.stage{position:relative;border-radius:var(--r1);background:linear-gradient(155deg,var(--tn,#e4e0d8) 10%,color-mix(in srgb,var(--ac2) 38%,#fff) 100%);padding:16px 16px 18px;overflow:hidden;isolation:isolate}.stage::before,.stage::after{content:'';position:absolute;border-radius:50%;z-index:-1}.stage::before{width:230px;height:230px;right:-70px;top:30px;background:var(--ac2);opacity:.32}.stage::after{width:170px;height:170px;left:-60px;bottom:-30px;background:var(--ac);opacity:.2}
+.stage .wx{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px 7px 10px;font-size:13.5px;font-weight:500}
+.stage .wx b{font-weight:700;font-size:16px}
+.stage .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tg span{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500}
+.flat{position:relative;margin:6px auto 0;aspect-ratio:3/4}
+.flat>div{position:absolute;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
+.flat img,.flat svg{max-width:100%;max-height:100%}
+.sc{background:var(--sf);border-radius:var(--r2);padding:18px}.sc.hl{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,var(--ac2)));color:#fff}.sc.hl .m{color:rgba(255,255,255,.8)}
+.sc+.sc{margin-top:10px}
+.big{font-weight:700;font-size:56px;line-height:.95;letter-spacing:-.05em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;border-radius:24px;background:var(--tt,#fff);padding:14px 14px 14px;cursor:pointer;overflow:hidden;min-height:190px;display:flex;flex-direction:column}
+.tile:active{transform:scale(.985)}
+.tile .pic{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;min-height:120px;background:#fff;border-radius:18px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.tile .pic img,.tile .pic svg{max-width:100%;max-height:108px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.12))}
+.tile h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .m{font-size:12.5px}
+.tile .x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;color:var(--mut);cursor:pointer}
+.tile .fit{position:absolute;left:12px;top:12px;font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.8)}
+#nav{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--ink);border-radius:999px;padding:7px}
+#nav[hidden]{display:none}
+.nb{display:flex;align-items:center;gap:0;border:0;background:none;color:#aaa69d;border-radius:999px;height:48px;min-width:48px;padding:0 13px;cursor:pointer;transition:background .2s,color .2s,padding .2s}
+.nb span{max-width:0;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:600;transition:max-width .25s,margin .25s}
+.nb.on{background:var(--ac);color:#fff;padding:0 16px 0 14px}.nb.on span{max-width:90px;margin-left:8px}
+#fab{position:absolute;right:20px;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));z-index:4}
+#fab[hidden]{display:none}
+#fab button{height:56px;border:0;border-radius:999px;background:var(--ac);color:#fff;display:flex;align-items:center;gap:8px;padding:0 22px 0 18px;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.empty{text-align:center;padding:30px 8px}
+.empty .e{width:76px;height:76px;border-radius:26px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.empty h2{margin:0 0 8px}
+.empty .btn{margin-top:20px}
+.sea{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:var(--sf);border-radius:22px;padding:14px 16px;margin-bottom:8px;cursor:pointer}
+.sea.on{border-color:var(--ac);background:var(--acs)}
+.sea .sw{display:flex}.sea .sw i{width:20px;height:44px;margin-right:-1px}.sea .sw i:first-child{border-radius:12px 0 0 12px}.sea .sw i:last-child{border-radius:0 12px 12px 0;margin:0}
+.sea h3{margin-bottom:2px}
+.sw2{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}.sw2.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;cursor:pointer;overflow:hidden;border:0;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}
+.li{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:var(--sf);border-radius:24px;padding:16px;margin-bottom:10px;cursor:pointer}
+.li:active{transform:scale(.99)}
+.li .ib.b2{background:color-mix(in srgb,var(--ac2) 30%,#fff);color:color-mix(in srgb,var(--ac2) 70%,#000)}.li .ib.b3{background:#D8ECFA;color:#256A9C}.li .ib{flex:none;width:52px;height:52px;border-radius:18px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center}
+.li>div:nth-child(2){flex:1;min-width:0}
+.li .cv{color:var(--mut)}
+.err{color:var(--bad);font-size:13.5px;margin:0 0 12px;min-height:0}
+.err:empty{display:none}
+.sheet{position:fixed;inset:0;background:rgba(21,19,15,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
+.sheet>div{width:100%;max-width:430px;background:var(--bg);border-radius:30px 30px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .24s cubic-bezier(.2,.8,.2,1)}
+.sheet .hn{width:40px;height:4px;border-radius:4px;background:var(--ln);margin:0 auto 16px}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 20px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;z-index:30;max-width:88%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.photo{position:relative;min-height:270px;border-radius:var(--r1);background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-bottom:12px;overflow:hidden;color:var(--mut);text-align:center;padding:16px}
+.photo img{max-width:100%;max-height:260px}
+.photo.has{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)}.fl[hidden]{display:none}.cutbox{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)}.cutbox canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}input[type=range]{padding:0;height:34px;accent-color:var(--ac);background:none}
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:18px;padding:12px 14px;font-size:13.5px;line-height:1.4;background:var(--acs);margin-bottom:6px}
+.note.ok{background:#E3F0E7}.note.w{background:#F6E8D3}
+.f{display:flex;gap:10px;margin-bottom:12px}.f i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px}
+.bub{max-width:90%;padding:12px 15px;border-radius:22px 22px 22px 6px;margin-bottom:8px;font-size:14.5px;line-height:1.45;background:var(--sf)}
+.bub.me{background:var(--ac);color:#fff;margin-left:auto;border-radius:22px 22px 6px 22px}
+.bub .stage{margin:6px 0 10px;padding:10px}
+.bg1,.bg2{border-radius:999px;padding:3px 10px;font-weight:600}.plan .d p span.bg1{background:#FFE7A0;color:#6B4D00;width:auto}.plan .d p span.bg2{background:#DAD5FF;color:#3A2F8A;width:auto}.tile.dirty .pic{opacity:.4}.tile.dirty{outline:2px dashed var(--ac2);outline-offset:-2px}.ck{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--sf);border-radius:18px;padding:10px 12px;margin-bottom:8px;text-align:left;cursor:pointer}.ck .bx{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;color:#fff}.ck.on .bx{background:var(--ok);border-color:var(--ok)}.ck.on .nm{text-decoration:line-through;color:var(--mut)}.ck .th{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.08)}.ck .th img,.ck .th svg{max-width:90%;max-height:90%}.ck .nm{flex:1;font-weight:500;font-size:14.5px}.sm{border:0;background:var(--bg);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink)}.rx{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.rx .chip{padding:7px 12px;font-size:12.5px}.rx .chip.on.bad{background:var(--bad)}.rx .chip.on.okk{background:var(--ok)}.dock{position:static;margin:10px 0 0;padding:6px 0 calc(var(--nav) + 24px)}
+.dock .row{align-items:stretch}
+.send{flex:none!important;width:54px;height:54px;border:0;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vd{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.plan .d{background:var(--sf);border-radius:20px;padding:14px 16px;margin-bottom:8px}
+.plan .d p{font-size:14px;margin-top:8px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.plan .d p span:first-child{flex:none;font-size:12.5px}
+#bn{background:#F5E6BE;color:#5c4200;font-size:13px;padding:10px 16px;line-height:1.4}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:431px){#app{margin:0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.05)}}
+
+:root[data-theme=dark]{--sf:#26211B;--ink:#F4EFE7;--mut:#A8A196;--ln:rgba(255,255,255,.13)}
+:root[data-theme=dark] body{background:#0E0C09}
+:root[data-theme=dark] #app::before{opacity:.35}
+:root[data-theme=dark] .note.ok{background:#1F3526}:root[data-theme=dark] .note.w{background:#3A2E18}:root[data-theme=dark] .note{background:#2C2620}
+:root[data-theme=dark] .btn.t{background:color-mix(in srgb,var(--ac) 30%,#26211B)}
+:root[data-theme=dark] .btn:not(.ac):not(.o):not(.t):not(.d),:root[data-theme=dark] #nav,:root[data-theme=dark] .avatar,:root[data-theme=dark] .toast{background:#3A342C;color:#fff}
+:root[data-theme=dark] .wx,:root[data-theme=dark] .tg span,:root[data-theme=dark] .dy:not(.on),:root[data-theme=dark] .tile{color:#15130F}
+:root[data-theme=dark] .nb{color:#aaa69d}
+:root[data-theme=dark] .sc.hl .btn{color:#15130F!important}
+.pwb{height:8px;border-radius:99px;background:rgba(0,0,0,.1);margin:8px 4px 0;overflow:hidden}.pwb i{display:block;height:100%;border-radius:99px;transition:width .2s}
+.pwr{font-size:13px;color:var(--mut);margin:0 4px 3px}.pwr.ok{color:var(--ok)}
+.chip.gd{justify-content:center;padding:14px}.chip.gd.on{background:var(--ac);color:#fff}
+.cv2{position:relative;width:100%;aspect-ratio:3/4;background:#fff;border-radius:24px;overflow:hidden;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.cvh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#999}
+.bp{position:absolute;aspect-ratio:1;cursor:grab;touch-action:none;user-select:none}.bp.sel{outline:2px dashed var(--ac);outline-offset:2px}
+.bp svg,.bp img,.mini svg,.mini img,.thumb svg,.thumb img,.mq-i svg,.mq-i img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.mini{flex:none;width:64px;height:64px;border:0;border-radius:16px;background:#fff;padding:6px;display:block}
+.thumb{position:relative;width:100%;aspect-ratio:3/4;background:#fff;border-radius:16px;overflow:hidden}.thumb>div{position:absolute;aspect-ratio:1}
+.msn{columns:2;column-gap:10px}.msn>.sc{break-inside:avoid;margin:0 0 10px!important;display:block}
+.sm.on{background:var(--ac);color:#fff}
+.bar2{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}.bar2 span{flex:none;width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar2 i{display:block;height:12px;border-radius:99px;background:var(--ac)}.bar2 b{margin-left:auto}
+.mq{position:relative;width:min(100%,260px);margin:0 auto}.mq-b{width:100%;display:block}.mq-i{position:absolute}
+
+/* ===== AIRY GLASS ===== */
+:root{--bg:#F6F7F9;--sf:rgba(255,255,255,.85);--ink:#14161B;--mut:#6B7280;--ln:#E5E7EB;--ac:#D96B78;--ac2:#E9B7C0;--acs:color-mix(in srgb,var(--ac) 12%,#fff);--ok:#3D8B63;--warn:#B7791F;--bad:#C2413B;--r1:28px;--r2:22px;--nav:96px;--ai:linear-gradient(135deg,#ECE8F6,#F8E8EE)}
+:root[data-theme=dark]{--sf:rgba(255,255,255,.06);--ink:#F1F3F7;--mut:#9AA1AE;--ln:rgba(255,255,255,.1);--acs:color-mix(in srgb,var(--ac) 18%,transparent);--ai:linear-gradient(135deg,#262238,#33232D)}
+body{background:#E9EBEF}:root[data-theme=dark] body{background:#07080A}
+#app{background:var(--bg)}
+#app::before{background:radial-gradient(circle at 100% -8%,color-mix(in srgb,var(--ac2) 55%,transparent) 0,transparent 42%),radial-gradient(circle at -10% 30%,rgba(190,180,235,.35) 0,transparent 40%),radial-gradient(circle at 105% 85%,rgba(190,215,235,.35) 0,transparent 40%)!important}
+:root[data-theme=dark] #app::before{opacity:.5!important}
+#view{padding:24px 20px calc(var(--nav) + 20px)}
+h1{font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+h2{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.bar b{font-weight:800;font-size:20px}
+.sc,.tile,.li,.ck,.plan .d,.sea,.bub,.photo,.cv2,.cutbox,.note{background:var(--sf);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sc{box-shadow:0 6px 24px rgba(20,22,27,.05)}
+:root[data-theme=dark] .sc{box-shadow:none}
+.sc.hl{background:var(--ai);color:var(--ink);border-color:rgba(190,170,225,.45)}.sc.hl .m{color:var(--mut)}
+.sc.hl .btn{background:var(--ac)!important;color:#fff!important}
+.li{box-shadow:0 4px 16px rgba(20,22,27,.04)}
+.li .ib,.li .ib.b2,.li .ib.b3{background:var(--acs);color:var(--ac)}.li .ib.b2{background:#ECE8F6;color:#6C5BB5}.li .ib.b3{background:#E3EFEA;color:#3D6B5E}
+:root[data-theme=dark] .li .ib.b2{background:rgba(160,140,230,.18);color:#B9A9F0}:root[data-theme=dark] .li .ib.b3{background:rgba(120,190,170,.18);color:#8FD0BC}
+.btn,:root[data-theme=dark] .btn:not(.ac):not(.o):not(.t):not(.d){background:var(--ac);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 30%,transparent);font-weight:700}
+.btn.o,:root[data-theme=dark] .btn.o{background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-shadow:none;backdrop-filter:blur(12px)}
+.btn.t,:root[data-theme=dark] .btn.t{background:var(--acs);color:var(--ac);box-shadow:none}
+.btn.d{background:var(--sf);color:var(--bad);border:1px solid var(--ln);box-shadow:none}
+.rb,.avatar,:root[data-theme=dark] .avatar{background:var(--sf);border:1px solid var(--ln);color:var(--ink);backdrop-filter:blur(12px)}
+input,select,textarea{background:var(--sf);border:1px solid var(--ln);border-radius:16px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.chip,.sm,.dy{background:var(--sf);border:1px solid var(--ln);backdrop-filter:blur(10px)}
+.dy:not(.on){background:var(--sf)!important}
+.chip.on,.sm.on,.chip.gd.on,.dy.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)}
+.dy.on small,.dy.on .ic{color:#fff}
+:root[data-theme=dark] .dy:not(.on),:root[data-theme=dark] .tile,:root[data-theme=dark] .wx,:root[data-theme=dark] .tg span{color:var(--ink)}
+.stage{background:linear-gradient(160deg,#ECE8F6 0%,#F8E8EE 100%)!important;border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(150,130,190,.2);color:#14161B}
+:root[data-theme=dark] .stage{background:linear-gradient(160deg,#2A2540,#3A2634)!important;border-color:var(--ln);color:var(--ink)}
+:root[data-theme=dark] .stage::before{background:var(--ac2);opacity:.12}:root[data-theme=dark] .stage::after{opacity:.14}
+.stage::before{background:#fff;opacity:.4}.stage::after{background:var(--ac2);opacity:.35}
+.stage .wx,.tg span{background:rgba(255,255,255,.7);color:#14161B!important;border:1px solid rgba(255,255,255,.8)}
+:root[data-theme=dark] .stage .wx,:root[data-theme=dark] .tg span{background:rgba(255,255,255,.1);color:var(--ink)!important;border-color:var(--ln)}
+.tile{box-shadow:0 4px 16px rgba(20,22,27,.05);background:var(--sf)!important;color:var(--ink)}
+.tile .pic{background:linear-gradient(180deg,#fff,#F1F2F6);box-shadow:none}
+:root[data-theme=dark] .tile .pic{background:linear-gradient(180deg,#2A2D36,#1B1D23)}
+.tile .x,.tile .fit{background:rgba(255,255,255,.85);color:#14161B}
+.note{background:var(--acs);border:1px solid var(--ln)}.note.ok{background:rgba(61,139,99,.12)}.note.w{background:rgba(183,121,31,.12)}
+.bub{border-radius:22px 22px 22px 6px}.bub.me{background:var(--ac);color:#fff;border:0;border-radius:22px 22px 6px 22px}
+.sheet{background:rgba(15,17,21,.35);backdrop-filter:blur(6px)}
+.sheet>div{background:var(--bg);border-radius:30px 30px 0 0;border:1px solid var(--ln)}
+:root[data-theme=dark] .sheet>div{background:#16181E}
+.toast,:root[data-theme=dark] .toast{background:rgba(20,22,27,.92)!important;color:#fff!important;backdrop-filter:blur(12px)}
+#bn{background:#ECE8F6;color:#4B3F86}
+/* floating pill nav */
+#nav{left:22px;right:22px;bottom:calc(16px + env(safe-area-inset-bottom));background:rgba(20,22,27,.9)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:8px 10px;box-shadow:0 14px 34px rgba(20,22,27,.28)}
+:root[data-theme=dark] #nav{background:rgba(34,37,46,.96)!important}
+.nb,:root[data-theme=dark] .nb{height:46px;width:46px;min-width:46px;padding:0!important;justify-content:center;color:#9AA1AE;background:none}
+.nb span{display:none}
+.nb.on:not(.pl){background:rgba(255,255,255,.14);color:#fff;padding:0!important}
+.nb.pl{width:54px;height:54px;margin-top:-18px;background:var(--ac)!important;color:#fff!important;box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 45%,transparent),0 0 0 5px var(--bg);transition:transform .15s}
+.nb.pl:active{transform:scale(.92)}
+#fab{bottom:calc(var(--nav) + 16px)}
+#fab button{box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 35%,transparent)}
+/* build canvas: grid editor look */
+.cv2{background-color:#fff;background-image:linear-gradient(#E5E7EB 1px,transparent 1px),linear-gradient(90deg,#E5E7EB 1px,transparent 1px);background-size:24px 24px;box-shadow:0 6px 24px rgba(20,22,27,.06)}
+:root[data-theme=dark] .cv2{background-color:#171A20;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)}
+.bp.sel{outline:1.5px solid var(--ac);outline-offset:3px;border-radius:6px}
+.mini{background:var(--sf);border:1px solid var(--ln);backdrop-filter:blur(10px)}
+:root[data-theme=dark] .mini{background:rgba(255,255,255,.9)}
+.sea{background:var(--sf)}.sea.on{border-color:var(--ac);background:var(--acs)}
+.photo{border:1.5px dashed var(--ln)}
+.avatar{font-weight:700}
+</style></head><body>
+<div id="app"><div id="view"></div><div id="fab" hidden></div><div id="nav" hidden></div></div>
+<script>
+/* ===== данные ===== */
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],DAYN=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const COL={'белый':'#F4F1EA','молочный':'#EADFC8','беж':'#D8C3A5','коричневый':'#7A5230','чёрный':'#1F1F1F','серый':'#8E8E92','синий':'#2E4A6B','голубой':'#9CC3E4','бордо':'#6B1F2E','красный':'#C0282D','розовый':'#E8A0B4','пудровый':'#E6BFC0','фуксия':'#C2358B','лавандовый':'#B9A6D6','оливковый':'#6B7A3A','изумрудный':'#0F7B5F','мятный':'#A9D9C3','горчичный':'#C9A227','терракотовый':'#C0603B','персиковый':'#F4B393','коралловый':'#F07C6A','золотой':'#C9A24B'};
+const NEU=['белый','молочный','беж','серый','чёрный','коричневый','синий','золотой'];
+const SEAS=[
+{n:'Весна',b:'Тёплая и светлая палитра: персик, коралл, нежная зелень.',p:['персиковый','коралловый','золотой','беж','молочный','мятный','горчичный'],a:['чёрный','серый','фуксия','лавандовый','бордо']},
+{n:'Лето',b:'Холодная и мягкая палитра: пудра, лаванда, дымчатый голубой.',p:['пудровый','лавандовый','голубой','серый','розовый','мятный','белый'],a:['горчичный','терракотовый','коралловый','золотой']},
+{n:'Осень',b:'Тёплая и глубокая палитра: горчица, терракота, оливка, бордо.',p:['горчичный','терракотовый','оливковый','коричневый','бордо','беж','золотой','молочный'],a:['голубой','фуксия','лавандовый','розовый']},
+{n:'Зима',b:'Холодная и контрастная палитра: чёрный, белый, изумруд, рубиновый.',p:['чёрный','белый','синий','изумрудный','красный','фуксия','серый','бордо'],a:['горчичный','терракотовый','персиковый','коралловый','беж','золотой']}];
+const MATS=['хлопок','лён','шерсть','кашемир','шёлк','деним','кожа','замша','нубук','синтетика','металл','пластик'];
+const KINDS={top:'Верх',skirt:'Юбка',pants:'Брюки/джинсы',boots:'Ботинки/сапоги',shoes:'Туфли/кроссовки',bag:'Сумка',scarf:'Шарф/платок',hat:'Головной убор',glasses:'Очки',jewelry:'Украшение'};
+const GROUP={top:'Верх',skirt:'Низ',pants:'Низ',boots:'Обувь',shoes:'Обувь',bag:'Сумки',scarf:'Аксессуары',hat:'Аксессуары',glasses:'Аксессуары',jewelry:'Аксессуары'};
+let _v3=1;const SKIN=['нормальная','сухая','жирная','комбинированная','чувствительная'];
+const OCC=['На каждый день','Учёба','Прогулка','Свидание','Офис','Вечер'];
+const CITIES=[['Ош',40.5139,72.8161],['Бишкек',42.8746,74.5698],['Джалал-Абад',40.9333,73.0],['Ташкент',41.2995,69.2401],['Алматы',43.2389,76.8897],['Москва',55.7558,37.6173]];
+const CCAT={care:['Очищение','Тоник','Сыворотка','Крем','SPF','Маска','Патчи','Другое'],deco:['Помада','Тональный крем','Консилер','Пудра','Румяна','Тени','Тушь','Подводка/карандаш','Праймер','Другое']};
+const CARE={'хлопок':['Машинная стирка 30–40°C, цветное отдельно от белого.','Сушить на воздухе, не на батарее.','Средняя температура, можно с паром.','На плечиках или сложенным, в сухом месте.','Кипячение и отбеливатель для цветного.'],
+'лён':['Деликатная стирка 30°C.','Сушить расправив, слегка влажным.','Горячий утюг, гладить влажным.','На плечиках, чтобы не мялся.','Отжим на высоких оборотах.'],
+'шерсть':['Ручная стирка 30°C шампунем для шерсти или деликатный режим.','Только горизонтально на полотенце.','Через влажную ткань, низкая температура.','Сложенной, не на плечиках. От моли: кедр или лаванда.','Горячая вода, отжим, сушка в машине.'],
+'кашемир':['Ручная стирка в прохладной воде 20–30°C.','Горизонтально, без отжима и жгута.','Лучше отпаривать с расстояния.','Сложенным, в чехле от моли.','Горячая вода, вешать мокрым.'],
+'шёлк':['Ручная стирка 30°C, мягкое средство.','Без отжима, в тени, не на солнце.','С изнанки, низкая температура.','На мягких плечиках.','Дождь, духи и дезодорант на ткань, отжим жгутом.'],
+'деним':['Выворачивать, 30°C, стирать редко.','На воздухе.','Высокая температура с изнанки.','Сложенными или на вешалке за пояс.','Частая стирка с белым.'],
+'кожа':['Протирать влажной мягкой тканью.','Сушить при комнатной температуре, не на батарее.','Не гладить.','В чехле или с бумагой внутри, раз в 1–2 месяца крем для кожи.','Прямое солнце и сильный нагрев.'],
+'замша':['Сухая щётка по ворсу, пятна ластиком для замши.','Естественно, набив бумагой.','Не гладить.','С формодержателями, вдали от батарей.','Дождь и снег (обработай водоотталкивающим спреем).'],
+'нубук':['Щётка-резинка для нубука.','Естественно, без нагрева.','Не гладить.','В коробке или чехле.','Жидкие кремы и воск.'],
+'синтетика':['Машинная стирка 30°C.','Быстро сохнет, без нагрева.','Низкая температура или без глажки.','Любое сухое место.','Горячий утюг.'],
+'металл':['Протирать мягкой сухой тканью.','Сразу вытирать насухо.','—','Отдельно в мешочке, чтобы не царапались.','Духи, крем, вода и бассейн.'],
+'пластик':['Протирать микрофиброй.','Вытирать насухо.','—','В футляре.','Жар (бардачок на солнце).']};
+const CL=['Стирка','Сушка','Глажка','Хранение','Избегать'];
+const SH={top:'<path fill="{c}" d="M30 14L42 8Q50 16 58 8L70 14L94 52L81 60L72 46V90H28V46L19 60L6 52Z"/>',skirt:'<path fill="{c}" d="M33 6H67L96 96H4Z"/>',pants:'<path fill="{c}" d="M30 6H70L76 96H54L50 36L46 96H24Z"/>',boots:'<path fill="{c}" d="M30 6H56L58 54L86 64V88H30Z"/>',shoes:'<path fill="{c}" d="M6 58Q30 48 52 56L92 66V84H6Z"/>',bag:'<path fill="{c}" d="M16 38H84L90 90H10Z"/><path d="M32 38Q50 2 68 38" fill="none" stroke="{c}" stroke-width="5"/>',scarf:'<path fill="{c}" d="M18 24Q50 0 82 24Q92 44 70 52L76 94H56L52 58Q28 54 18 24Z"/>',hat:'<path fill="{c}" d="M6 66Q50 60 94 66V74H6Z"/><path fill="{c}" d="M26 66Q28 22 50 18Q72 22 74 66Z"/>',glasses:'<circle cx="28" cy="50" r="18" fill="none" stroke="{c}" stroke-width="6"/><circle cx="72" cy="50" r="18" fill="none" stroke="{c}" stroke-width="6"/>',jewelry:'<path d="M20 16Q50 90 80 16" fill="none" stroke="{c}" stroke-width="4"/><circle cx="50" cy="74" r="9" fill="{c}"/>'};
+const svg=(k,col)=>`<svg viewBox="0 0 100 100">${(SH[k]||'').replaceAll('{c}',COL[col]||'#888')}</svg>`;
+const pic=it=>it.image?`<img src="${it.image}">`:svg(it.kind,it.col);
+
+/* ===== состояние и хранение ===== */
+const mem={};let storageOk=true;try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){storageOk=false}
+const ls={get(k){try{return JSON.parse(storageOk?localStorage.getItem(k):mem[k])}catch(e){return null}},set(k,v){try{if(storageOk)localStorage.setItem(k,JSON.stringify(v));else mem[k]=JSON.stringify(v);return true}catch(e){return false}},del(k){try{if(storageOk)localStorage.removeItem(k);else delete mem[k]}catch(e){}}};
+let acc=null,U=null,week=Array(7).fill(null),wState={loading:false,error:null},seed=0,msgs=[],lastReq=null;
+const todayIdx=()=>(new Date().getDay()+6)%7;
+const save=()=>{if(!acc)return;if(!ls.set('aura_u_'+acc.id,U))toast('Не хватило места в браузере: фото могут не сохраниться')};
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h}}
+function blank(name){return{profile:{name,season:2,skin:'нормальная',city:'Ош',lat:40.5139,lon:72.8161,avatar:null,gender:'f',sub:null,hair:{len:'средние',str:'прямые'},body:{h:168,b:'средняя'}},items:[],events:[],hist:[],looks:[],wish:[],cal:{},cosm:{care:[],deco:[]},plan:{},notes:[],nid:1,onb:true}}
+async function register(name,email,pw){const a=ls.get('aura_acc')||[];email=email.trim().toLowerCase();if(a.some(x=>x.email===email))return'Этот e-mail уже зарегистрирован. Войди или используй другой.';
+ const salt=Math.random().toString(36).slice(2),n={id:String(Date.now()),email,salt,hash:await sha(salt+':'+pw)};a.push(n);ls.set('aura_acc',a);acc=n;U=blank(name.trim());U.profile.gender=regGender||'f';ls.set('aura_ses',n.id);save();loadWeather();return null}
+async function login(email,pw){const a=ls.get('aura_acc')||[];email=email.trim().toLowerCase();const f=a.find(x=>x.email===email);if(!f)return'Такого аккаунта нет. Сначала зарегистрируйся.';if(await sha(f.salt+':'+pw)!==f.hash)return'Неверный пароль.';enter(f);return null}
+function enter(a){acc=a;U=ls.get('aura_u_'+a.id)||blank('');U.events=U.events||[];v3init();ls.set('aura_ses',a.id);loadWeather()}
+function logout(){ls.del('aura_ses');acc=null;U=null;week=Array(7).fill(null);resetNav();render()}
+
+/* ===== погода (Open-Meteo) ===== */
+const wmoD=c=>c==0?'Ясно':c==1?'Преимущественно ясно':c==2?'Переменная облачность':c==3?'Пасмурно':(c==45||c==48)?'Туман':(c>=51&&c<=57)?'Морось':(c>=61&&c<=67)?'Дождь':(c>=71&&c<=77)?'Снег':(c>=80&&c<=82)?'Ливень':(c==85||c==86)?'Снегопад':c>=95?'Гроза':'Облачно';
+const wet=c=>(c>=51&&c<=67)||(c>=71&&c<=77)||(c>=80&&c<=86)||c>=95;
+const W=d=>week[d]||unk;
+async function fetchJ(url,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function loadWeather(){if(!U||wState.loading)return;wState={loading:true,error:null};render();const p=U.profile;let j=null,why='';
+ const base=`latitude=${p.lat}&longitude=${p.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max&timezone=auto&forecast_days=7`;
+ for(const url of[`https://api.open-meteo.com/v1/forecast?${base}&current=temperature_2m,weather_code`,`https://api.open-meteo.com/v1/forecast?${base}`]){try{j=await fetchJ(url,12000);break}catch(e){why=e.name==='AbortError'?'долго нет ответа':(e.message||'сеть недоступна')}}
+ if(!j){wState={loading:false,error:(week.some(Boolean)?'Не удалось обновить погоду, показан прошлый прогноз.':'Погода не загрузилась.')+` Причина: ${why}. Если файл открыт в предпросмотре чата, открой его напрямую в Chrome.`};return render()}
+ try{const o=Array(7).fill(null),dl=j.daily;
+ dl.time.forEach((t,i)=>{const idx=(new Date(t+'T12:00:00').getDay()+6)%7,hi=Math.round(dl.temperature_2m_max[i]),lo=Math.round(dl.temperature_2m_min[i]),c=dl.weather_code[i]||0;
+  o[idx]={t:Math.round((hi*2+lo)/3),tmax:hi,tmin:lo,desc:wmoD(c),icon:wmoI(c),uv:Math.round(dl.uv_index_max[i]||0),rain:wet(c)||(dl.precipitation_sum[i]||0)>=1,known:true,now:i==0&&j.current?Math.round(j.current.temperature_2m):null}});
+ week=o;wState={loading:false,error:null}}catch(e){wState={loading:false,error:'Ответ погоды не разобрался: '+e.message}}
+ render()}
+
+/* ===== стилист ===== */
+const isNeu=c=>NEU.includes(c),warmM=m=>m==='шерсть'||m==='кашемир';
+const sScore=(c,s)=>{const q=pal(s);return q.p.includes(c)?3:q.a.includes(c)?-3:0};
+const sFit=(l,s)=>{let fit=0,off=0;l.forEach(i=>{const v=sScore(i.col,s);if(v>0)fit++;if(v<0)off++});return{fit,total:l.length,off}};
+function occB(c,o){if(!o||o==='На каждый день')return 0;const{top:t,bottom:b,shoes:s,bag:g}=c,sn=s&&s.mat==='синтетика';let v=0;
+ if(o==='Учёба'){if(b&&b.kind==='pants')v+=2;if(s&&s.kind==='shoes')v+=2;if(t&&t.mat==='шёлк')v-=2;if(g)v+=1}
+ if(o==='Прогулка'){if(b&&b.kind==='pants')v+=2;if(s)v+=1;if(t&&(t.mat==='хлопок'||t.mat==='шерсть'))v+=1}
+ if(o==='Свидание'){if(b&&b.kind==='skirt')v+=3;if(t&&t.mat==='шёлк')v+=2;if(s&&s.kind==='boots')v+=1;if(sn)v-=2}
+ if(o==='Офис'){c.main.forEach(i=>{if(['чёрный','серый','белый','беж'].includes(i.col))v++});if(sn)v-=3;if(t&&(t.mat==='шёлк'||t.mat==='кашемир'))v+=1}
+ if(o==='Вечер'){if(b&&b.kind==='skirt')v+=1;if(t&&t.mat==='шёлк')v+=2;c.main.forEach(i=>{if(i.col==='чёрный'||i.col==='бордо')v++});if(sn)v-=3}
+ return v}
+function cScore(c,w,o,s){const acc=c.main.map(i=>i.col).filter(g=>!isNeu(g)),d=new Set(acc).size,rep=acc.length-d;let sc=d<=1?3:d==2?1:-3;sc+=rep>=2?4:rep==1?2:0;
+ if(c.top&&c.bottom&&c.top.col===c.bottom.col&&!isNeu(c.top.col))sc-=2;c.main.forEach(i=>sc+=sScore(i.col,s));
+ if(w.rain)[c.top,c.bottom].forEach(x=>{if(x&&x.mat==='шёлк')sc-=3});
+ if(c.top){const wm=warmM(c.top.mat);if(w.t<=12&&!wm)sc-=3;if(w.t>=20&&wm)sc-=8}
+ if(c.bottom&&w.t>=20&&warmM(c.bottom.mat))sc-=4;return sc+occB(c,o)+extraScore(c,w,o,s)}
+function combos(list,w,o,must,s){const of=k=>list.filter(i=>i.kind===k);let tops=[...of('top'),...of('dress')],bots=[...of('skirt'),...of('pants')],shoes=[...of('boots'),...of('shoes')],bags=of('bag');
+ if(must){if(must.kind==='top'||must.kind==='dress')tops=[must];else if(must.kind==='skirt'||must.kind==='pants')bots=[must];else if(must.kind==='boots'||must.kind==='shoes')shoes=[must];else if(must.kind==='bag')bags=[must]}
+ if(w.rain){const f=shoes.filter(x=>x.mat!=='замша'&&x.mat!=='нубук');if(f.length)shoes=f}
+ if(w.t>=22){const f=shoes.filter(x=>x.kind!=='boots');if(f.length)shoes=f}
+ const opt=l=>l.length?l:[null],out=[];
+ for(const t of opt(tops))for(const b of (t&&t.kind==='dress'?[null]:opt(bots)))for(const sh of opt(shoes))for(const g of opt(bags)){const c={top:t,bottom:b,shoes:sh,bag:g,order:out.length};c.main=[t,b,sh,g].filter(Boolean);c.score=cScore(c,w,o,s);out.push(c)}
+ return out.sort((a,b)=>b.score-a.score||a.order-b.order)}
+const canLook=l=>l.some(i=>['top','skirt','pants','dress'].includes(i.kind));
+function buildLook(items,w,sd,s,o,must){const cs=combos(items,w,o,must,s),seen=new Set(),u=[];for(const c of cs){const k=(c.top?.id||0)+'-'+(c.bottom?.id||0);if(!seen.has(k)){seen.add(k);u.push(c)}}
+ if(!u.length)return{look:{},w};const best=u[sd%Math.min(5,u.length)],look={top:best.top,bottom:best.bottom,shoes:best.shoes,bag:best.bag};
+ const accents=best.main.map(i=>i.col).filter(g=>!isNeu(g));
+ const pick=k=>{let ch=null,bs=-9;items.filter(i=>i.kind===k).forEach(i=>{const v=(isNeu(i.col)?1:0)+(accents.includes(i.col)?2:0)+Math.trunc(sScore(i.col,s)/3);if(v>bs){bs=v;ch=i}});return ch};
+ const dressy=o==='Свидание'||o==='Вечер',jew=pick('jewelry'),gl=pick('glasses');
+ if(w.t<=14)look.acc1=pick('scarf');
+ if(w.uv>=5){if(dressy){look.acc2=jew;look.acc3=gl}else look.acc2=gl}else look.acc2=jew;
+ if(w.t<=8&&!look.acc3)look.acc3=pick('hat');
+ if(must){if(must.kind==='scarf')look.acc1=must;if(must.kind==='hat')look.acc3=must;if(['glasses','jewelry'].includes(must.kind))look.acc2=must}
+ decorate(look,items,w,s,o,must);
+ return{look,w}}
+const lookMain=l=>[l.top,l.bottom,l.shoes,l.bag].filter(Boolean),lookAll=l=>[l.top,l.bottom,l.shoes,l.bag,l.outer,l.acc1,l.acc2,l.acc3].filter(Boolean);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+function explain0(look,w,o,s){const sl=lookMain(look),neu=sl.filter(i=>isNeu(i.col)),ac=sl.filter(i=>!isNeu(i.col)),g={};ac.forEach(i=>(g[i.col]=g[i.col]||[]).push(i));
+ let rc=null,ri=[];for(const k in g)if(g[k].length>=2){rc=k;ri=g[k];break}const p=[];
+ if(rc){let t=`${cap(rc)} повторяется в вещах: ${ri.map(i=>i.name.toLowerCase()).join(', ')}.`;const nc=[...new Set(neu.map(i=>i.col))];if(nc.length)t+=` ${cap(nc.join(' и '))} уравновешивает акцент.`;p.push(t)}
+ else if(ac.length==1)p.push(`${ac[0].name} — единственный яркий акцент, остальное нейтральное.`);
+ else if(!ac.length)p.push(`Спокойный нейтральный образ в оттенках: ${[...new Set(neu.map(i=>i.col))].join(', ')}.`);
+ else p.push('Здесь два акцентных цвета, поэтому остальное оставлено нейтральным.');
+ if(w.rain)p.push('Из-за осадков обувь выбрана без замши и нубука.');
+ if(w.known&&w.t<=14&&look.acc1)p.push(`${look.acc1.name} защитит от прохладной погоды (${w.t}°).`);
+ if(w.known&&w.t>=20&&look.top&&!warmM(look.top.mat))p.push('Тепло, поэтому без шерстяных вещей.');
+ if(w.uv>=5)p.push('Высокий УФ: добавила очки, не забудь SPF.');
+ const on={'Учёба':'Удобно для пар: ничего не мешает и не пачкается.','Прогулка':'Практично для долгой прогулки.','Свидание':'Мягкий аккуратный образ с акцентом на детали.','Офис':'Сдержанный деловой вид.','Вечер':'Чуть наряднее: глубокие цвета и фактуры.'};if(o&&on[o])p.push(on[o]);
+ const f=sFit(sl,s);if(f.fit>0)p.push(`${f.fit} из ${f.total} вещей в палитре твоего цветотипа «${SEAS[s].n}».`);if(f.off>0)p.push(`${f.off} вещь(и) не из твоей палитры, но других вариантов в гардеробе нет.`);return p.join(' ')}
+function lookTags(w,s,look){const t=[];if(w.rain)t.push('без замши');if(w.known&&w.t<=14)t.push('прохладно');if(w.uv>=5)t.push('нужен SPF');
+ if(look&&lookMain(look).length){const f=sFit(lookMain(look),s);t.push(`${seaName(s)}: ${f.fit} из ${f.total} в палитре`)}else t.push(SEAS[s].n);return t}
+const mid={t:15,uv:3,rain:false,known:true};
+function mismatch(items,s){const cs=combos(items,mid,null,null,s).filter(c=>c.score>=5),cnt={};cs.forEach(c=>c.main.forEach(i=>cnt[i.id]=(cnt[i.id]||0)+1));
+ const main=items.filter(i=>['top','skirt','pants','boots','shoes','bag'].includes(i.kind));if(!main.length)return'Пока нечего анализировать: добавь вещи в гардероб.';
+ const z=main.filter(i=>!cnt[i.id]);if(!z.length){main.sort((a,b)=>(cnt[a.id]||0)-(cnt[b.id]||0));return`Всё сочетается хотя бы в нескольких сильных образах\nРеже всего участвует: ${main[0].name} (в ${cnt[main[0].id]||0} образах).`}
+ return'Плохо сочетается с остальным:\n'+z.map(i=>`• ${i.name}: `+(sScore(i.col,s)<0?`цвет «${i.col}» не из палитры твоего цветотипа`:isNeu(i.col)?'нейтральная, но не попала в сильные сочетания':`цвет «${i.col}» не повторяется ни в одной другой вещи`)).join('\n')+'\nПодбери к ним пару по цвету или оставь на особые случаи.'}
+function gaps(items,s){if(!items.length)return'Сначала добавь вещи в гардероб, тогда я смогу сказать, чего не хватает.';const cnt=l=>combos(l,mid,null,null,s).filter(c=>c.score>=5).length,base=cnt(items),mk={top:'хлопок',skirt:'хлопок',pants:'хлопок',boots:'кожа',shoes:'кожа',bag:'кожа'},c=[];
+ for(const k in mk)if(!(isM()&&k==='skirt'))for(const col of new Set([...SEAS[s].p,'белый','беж','серый','чёрный'])){if(items.some(i=>i.kind===k&&i.col===col))continue;c.push([`${KINDS[k]}, цвет «${col}»`,cnt([...items,{id:-1,kind:k,name:'x',mat:mk[k],col}])-base])}
+ c.sort((a,b)=>b[1]-a[1]);if(!c.length||c[0][1]<=0)return'Гардероб сбалансирован, докупать ничего срочно не нужно';
+ return`Больше всего не хватает:\n• ${c[0][0]} — добавит ~${c[0][1]} новых сильных сочетаний`+(c[1]?`\n• ${c[1][0]} — ~${c[1][1]}`:'')+'\nСчитается по сочетанию цветов и материалов твоих вещей.'}
+
+/* ===== состав и план ухода ===== */
+const R=[[['salicylic'],'Salicylic Acid (BHA)','BHA','Салициловая кислота: очищает поры. Не сочетай с ретинолом в один вечер.',['сухая','чувствительная']],
+[['glycolic','lactic acid','mandelic'],'AHA-кислота','AHA','Обновляет кожу, повышает чувствительность к солнцу: днём нужен SPF.',['сухая','чувствительная']],
+[['azelaic'],'Azelaic Acid','Azelaic','Азелаиновая кислота: мягко работает с покраснениями и высыпаниями.',[]],
+[['benzoyl peroxide'],'Benzoyl Peroxide','BPO','Сильное средство от высыпаний, сушит и раздражает. Не сочетать с ретинолом.',null],
+[['retinol','retinal','retinyl'],'Retinol / ретиноиды','Retinol','Антивозрастной актив: только вечером и с SPF днём. Не смешивать с кислотами.',['чувствительная']],
+[['niacinamide'],'Niacinamide','Niacinamide','Выравнивает тон и сужает поры, обычно хорошо переносится.',[]],
+[['ascorbic','ascorbyl'],'Vitamin C','Vitamin C','Антиоксидант: наносить утром под SPF.',['чувствительная']],
+[['hyaluron'],'Hyaluronic Acid','Hyaluronic','Гиалуроновая кислота: увлажняет.',[]],
+[['ceramide'],'Ceramides','Ceramides','Церамиды: укрепляют защитный барьер кожи.',[]],
+[['panthenol'],'Panthenol','Panthenol','Пантенол: успокаивает и восстанавливает.',[]],
+[['centella','madecassoside','asiatic'],'Centella (Cica)','Cica','Центелла: успокаивает раздражение.',[]],
+[['peptide'],'Peptides','Peptides','Пептиды: поддерживают упругость кожи.',[]],
+[['avobenzone','octocrylene','homosalate','octisalate','triazone','bemotrizinol','bis-ethylhexyloxyphenol','methylene bis-benzotriazolyl','methoxycinnamate'],'UV-фильтры','SPF','Солнцезащитные фильтры: средство даёт защиту от солнца.',[]],
+[['parfum','fragrance','aroma'],'Parfum (отдушка)','','Отдушка: частая причина раздражения и аллергии.',['чувствительная','сухая']],
+[['linalool','limonene','citronellol','geraniol','citral','eugenol'],'Ароматические аллергены','','Компоненты отдушек, у чувствительной кожи могут давать реакцию.',['чувствительная']],
+[['alcohol denat','sd alcohol','denatured alcohol'],'Alcohol Denat.','','Спирт: сушит кожу и может раздражать.',['сухая','чувствительная']],
+[['lavandula','citrus','mentha','menthol','eucalyptus','melaleuca'],'Эфирные масла / ментол','','Эфирные масла и ментол могут раздражать чувствительную кожу.',['чувствительная']],
+[['sodium lauryl sulfate'],'Sodium Lauryl Sulfate','','Сильный сульфат: хорошо очищает, но сушит.',['сухая','чувствительная']],
+[['mineral oil','paraffinum liquidum','petrolatum'],'Минеральное масло / вазелин','','Окклюзив: удерживает влагу, на жирной коже может ощущаться плотно.',['жирная']],
+[['cocos nucifera'],'Coconut Oil','','Кокосовое масло: для жирной кожи комедогенно.',['жирная','комбинированная']],
+[['lanolin'],'Lanolin','','Ланолин: возможна аллергия.',['чувствительная']],
+[['dimethicone','siloxane'],'Силиконы','','Сглаживают текстуру и держат макияж.',[]],
+[['talc'],'Talc','','Тальк: матирует, даёт сухую текстуру.',[]],
+[['mica','ci 77','iron oxides'],'Mica / пигменты','','Слюда и пигменты: дают цвет и сияние.',[]],
+[['carmine','ci 75470'],'Carmine','','Кармин: красный пигмент животного происхождения.',[]],
+[['phenoxyethanol'],'Phenoxyethanol','','Консервант в допустимой дозе обычно безопасен.',[]],
+[['methylparaben','propylparaben','butylparaben','ethylparaben'],'Парабены','','Консерванты, в разрешённых дозах считаются безопасными.',[]],
+[['glycerin'],'Glycerin','','Глицерин: базовый увлажнитель.',[]],
+[['allantoin','tocopherol'],'Allantoin / Tocopherol','','Успокаивающие и защитные компоненты.',[]]];
+function splitInci(t){t=t.toLowerCase().replace(/\r/g,' ');const m=t.match(/(ingredients?|inci|состав)\s*[:：]/);if(m)t=t.slice(m.index+m[0].length);return t.replace(/\n/g,' ').split(/[,;•·]|\.\s/).map(x=>x.trim()).filter(x=>x.length>=2)}
+function analyze(text,skin,cat){const parts=splitInci(text);if(parts.length<3)return{total:0,findings:[],tags:[],verdict:'не удалось',summary:'Состав не прочитался или слишком короткий. Впиши список ингредиентов целиком (через запятую).'};
+ const all=text.toLowerCase(),F=[],tags=[];for(const[m,l,tag,note,warn]of R){if(!m.some(x=>all.includes(x)))continue;const gen=warn===null;let r=(gen||warn.includes(skin))?'warn':(tag?'ok':'info'),n=note;if(r==='warn'&&!gen)n+=` Для кожи «${skin}» осторожнее.`;F.push({label:l,note:n,rating:r});if(tag&&!tags.includes(tag))tags.push(tag)}
+ if(cat==='SPF'&&!tags.includes('SPF'))tags.push('SPF');const w=F.filter(f=>f.rating==='warn');
+ return{total:parts.length,findings:F,tags,verdict:!w.length?'подходит':w.length<=2?'с осторожностью':'лучше пропустить',summary:!w.length?`Для кожи «${skin}» явных причин для осторожности не нашлось.`:`Для кожи «${skin}» обрати внимание: ${w.map(f=>f.label).join(', ')}.`}}
+function buildPlan(prod,skin){const slots={},notes=[];if(!prod.length)return{slots,notes};const sens=skin==='чувствительная',a=p=>p.acts||[];
+ const role=p=>a(p).includes('Retinol')?'ret':(a(p).includes('BHA')||a(p).includes('AHA')||a(p).includes('BPO'))?'exf':(a(p).includes('SPF')||p.category==='SPF')?'spf':a(p).includes('Vitamin C')?'vitc':a(p).includes('Niacinamide')?'nia':'care';
+ const ord=p=>p.category==='Очищение'?0:p.category==='Тоник'?1:p.category==='Крем'?3:role(p)==='spf'?4:2,by=r=>prod.filter(p=>role(p)===r);
+ const ret=by('ret'),exf=by('exf'),spf=by('spf'),vc=by('vitc'),nia=by('nia'),care=by('care'),o0={};prod.forEach(p=>o0[p.id]=ord(p));
+ const put=(d,s,l)=>{(slots[d+'-'+s]=slots[d+'-'+s]||[]).push(...l.map(p=>p.id))};let rd=[],ed=[];
+ if(ret.length&&exf.length){rd=sens?[0]:[0,3];ed=[5]}else if(ret.length)rd=sens?[1,4]:[0,2,4];else if(exf.length)ed=sens?[3]:[1,4];
+ const vd=sens?[0,3]:[0,1,2,3,4,5,6],dd=l=>l.map(i=>DAYS[i]).join(', ');
+ for(let d=0;d<7;d++){put(d,'am',care.filter(p=>p.category==='Очищение'));put(d,'am',care.filter(p=>p.category==='Тоник'));if(vd.includes(d))put(d,'am',vc);put(d,'am',nia);put(d,'am',care.filter(p=>p.category==='Крем'));put(d,'am',spf);
+  put(d,'pm',care.filter(p=>p.category==='Очищение'));put(d,'pm',care.filter(p=>p.category==='Тоник'));if(rd.includes(d))put(d,'pm',ret);if(ed.includes(d))put(d,'pm',exf);
+  put(d,'pm',care.filter(p=>!['Очищение','Тоник','Маска','Патчи'].includes(p.category)));if(d==6)put(d,'pm',care.filter(p=>p.category==='Маска'));if(d==5)put(d,'pm',care.filter(p=>p.category==='Патчи'))}
+ for(const k in slots)slots[k].sort((x,y)=>(o0[x]??2)-(o0[y]??2));
+ if(spf.length)notes.push('SPF наносится каждое утро последним шагом. Вечером он не нужен.');else if(ret.length||exf.length||vc.length)notes.push('С активами днём нужен SPF, но его нет в твоём списке. Добавь солнцезащитное средство.');
+ if(ret.length)notes.push(`Ретинол только вечером (${dd(rd)}), в эти вечера без кислот.`);if(exf.length)notes.push(`Кислоты и бензоилпероксид только вечером (${dd(ed)}), отдельно от ретинола.`);if(vc.length)notes.push(`Витамин C утром (${dd(vd)}), под SPF.`);
+ if(sens)notes.push('Кожа чувствительная, поэтому активы стоят реже обычного.');if(ret.length||exf.length)notes.push('В остальные вечера только увлажнение и восстановление, чтобы кожа отдыхала.');return{slots,notes}}
+const replan=()=>{const r=buildPlan(U.cosm.care,U.profile.skin);U.plan=r.slots;U.notes=r.notes};
+
+/* ===== фон: убираем на устройстве ===== */
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+async function prepPhoto(file,max,cut){const im=await loadImg(await readFile(file)),k=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+ if(!cut)return{url:c.toDataURL('image/jpeg',.85),removed:false};
+ try{const d=x.getImageData(0,0,w,h),p=d.data,TOL=42;let r=0,g=0,b=0,n=0;const bord=[];for(let i=0;i<w;i++){bord.push(i,(h-1)*w+i)}for(let j=0;j<h;j++){bord.push(j*w,j*w+w-1)}
+  bord.forEach(q=>{r+=p[q*4];g+=p[q*4+1];b+=p[q*4+2];n++});r/=n;g/=n;b/=n;const near=q=>Math.abs(p[q*4]-r)<=TOL&&Math.abs(p[q*4+1]-g)<=TOL&&Math.abs(p[q*4+2]-b)<=TOL;
+  if(bord.filter(near).length/n<.85)return{url:c.toDataURL('image/jpeg',.85),removed:false};
+  const seen=new Uint8Array(w*h),st=[];bord.forEach(q=>{if(near(q)&&!seen[q]){seen[q]=1;st.push(q)}});let rem=0;
+  while(st.length){const q=st.pop();rem++;const qx=q%w,qy=(q/w)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=qx+dx,ny=qy+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;const m=ny*w+nx;if(!seen[m]&&near(m)){seen[m]=1;st.push(m)}}}
+  const fr=rem/(w*h);if(fr<.08||fr>.93)return{url:c.toDataURL('image/jpeg',.85),removed:false};
+  let x0=w,y0=h,x1=0,y1=0;for(let q=0;q<w*h;q++){if(seen[q])p[q*4+3]=0;else{const qx=q%w,qy=(q/w)|0;if(qx<x0)x0=qx;if(qx>x1)x1=qx;if(qy<y0)y0=qy;if(qy>y1)y1=qy}}
+  x.putImageData(d,0,0);const pad=Math.round(Math.max(w,h)*.04);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
+  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return{url:o.toDataURL('image/png'),removed:true}}
+ catch(e){return{url:c.toDataURL('image/jpeg',.85),removed:false}}}
+/* ===== Gemini ===== */
+const GM=['gemini-2.5-flash','gemini-flash-latest','gemini-2.0-flash'];
+const hasAI=()=>!!(ls.get('aura_gkey')||ls.get('aura_grq')||ls.get('aura_orr'));
+async function gem(parts,{system,json=true}={}){const pv=aiProv(parts);if(pv!=='gemini')return gemOA(pv,parts,{system,json});const key=ls.get('aura_gkey');let err='модель не найдена';
+ for(const m of GM){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:system?{parts:[{text:system}]}:undefined,contents:[{role:'user',parts}],generationConfig:{temperature:json?.4:0,responseMimeType:json?'application/json':'text/plain'}})});
+  const j=await r.json().catch(()=>({}));if(r.status===404){err=j.error?.message||err;continue}
+  if(!r.ok)throw new Error(r.status===400&&/API key/i.test(j.error?.message||'')?'неверный ключ Gemini':r.status===429?'превышен бесплатный лимит, подожди минуту':(j.error?.message||('HTTP '+r.status)));
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');if(!t)throw new Error('пустой ответ');return t}
+ throw new Error(err)}
+function parseJ(t){t=t.trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<0)throw new Error('ответ не разобрался');return JSON.parse(t.slice(a,b+1))}
+const SYS='Ты личный стилист в приложении гардероба. Составляй образ ТОЛЬКО из вещей списка, указывая их id. Ничего не выдумывай: если нужной вещи нет, не добавляй её. Учитывай погоду (в дождь без замши и нубука, в жару без шерсти и ботинок, в холод шарф и тёплое), повод и цветотип пользователя (отдавай предпочтение цветам его палитры, цвета из списка «избегать» ставь только если других вариантов нет). Не больше одной вещи на верх, низ, обувь и сумку. Аксессуары (шарф, очки, украшение, головной убор) по желанию. Пиши по-русски, коротко и по делу, без эмодзи. Ты отвечаешь на любые повседневные вопросы пользователя (учёба, быт, погода, советы, факты), учитывая его гардероб, цветотип и погоду, когда это уместно; если не уверен в ответе, честно скажи об этом. Комплект (платье, комбинезон, костюм) заменяет верх и низ. Второй слой (пиджак, жакет, кардиган) добавляй в холод. Для девушек можешь предложить причёску под вырез и стиль образа. Для мужского профиля не предлагай юбки и платья. Про погоду используй только данные из запроса, не выдумывай.';
+const avail=()=>U.items.filter(i=>!i.dirty);
+const wardText=()=>avail().map(i=>`id=${i.id} | ${KINDS[i.kind]}${i.sub?' ('+i.sub+')':''} | ${i.name} | ${i.mat||'-'} | ${i.col}${i.style?' | '+i.style:''}${i.season&&i.season!=='всесезон'?' | '+i.season:''}`).join('\n');
+function ctxText(d){const w=W(d),s=SEAS[U.profile.season];return`Цветотип: ${s.n}. Подходящие цвета: ${s.p.join(', ')}. Лучше избегать: ${s.a.join(', ')}. Тип кожи: ${U.profile.skin}. ${aiProfile()} Погода (${DAYN[d]}, ${U.profile.city}): ${w.known?`около ${w.t}°C (днём до ${w.tmax}°, ночью ${w.tmin}°), ${w.desc}, осадки: ${w.rain?'да':'нет'}, УФ ${w.uv}`:'неизвестна, ориентируйся на умеренную'}.`}
+function buildFromIds(ids,why){const look={};(ids||[]).forEach(id=>{const it=U.items.find(x=>x.id==id);if(!it)return;const k=it.kind;
+  if((k==='top'||k==='dress')&&!look.top)look.top=it;else if(k==='outer'&&!look.outer)look.outer=it;else if(k==='belt'&&!look.acc3)look.acc3=it;else if((k==='skirt'||k==='pants')&&!look.bottom)look.bottom=it;else if((k==='boots'||k==='shoes')&&!look.shoes)look.shoes=it;else if(k==='bag'&&!look.bag)look.bag=it;else if(k==='scarf'&&!look.acc1)look.acc1=it;else if((k==='glasses'||k==='jewelry')&&!look.acc2)look.acc2=it;else if((k==='glasses'||k==='jewelry'||k==='hat')&&!look.acc3)look.acc3=it});
+ if(!look.top&&!look.bottom)throw new Error('ИИ не выбрал вещи из твоего гардероба');return{look,why:String(why||'')}}
+async function aiLook(d,occ,must){const prompt=`${ctxText(d)}\nПовод: ${occ||'на каждый день'}.${must?`\nОбязательно включи вещь id=${must.id}.`:''}\nГардероб:\n${wardText()}\n\nВерни JSON: {"items":[id,...],"why":"2-3 предложения, почему такой образ: погода, цвета, цветотип"}`;
+ const j=parseJ(await gem([{text:prompt}],{system:SYS}));return buildFromIds(j.items,j.why)}
+async function aiChat(text){const wk=[0,1,2,3,4,5,6].map(i=>{const w=W(i);return`${DAYS[i]}: ${w.known?w.t+'°C, '+w.desc+(w.rain?', осадки':''):'нет данных'}`}).join('; ');
+ const prompt=`Пользователь пишет: «${text}»\nСегодня ${DAYS[todayIdx()]}. Погода на неделю (${U.profile.city}): ${wk}.\n${ctxText(todayIdx())}\nГардероб:\n${wardText()||'пусто'}\n\nОтветь как стилист. Если просят образ, выбери вещи только из списка. Верни JSON: {"answer":"текст ответа","items":[id,...] или [],"day":число 0-6 (0=Пн) или null}`;
+ const j=parseJ(await gem([{text:prompt}],{system:SYS}));let look=null;try{if((j.items||[]).length)look=buildFromIds(j.items,'').look}catch(e){}
+ const d=Number.isInteger(j.day)&&j.day>=0&&j.day<7?j.day:todayIdx();return{text:String(j.answer||''),look,w:W(d),title:look?`${DAYS[d]} · ИИ`:null}}
+async function lookMsgAI(d,o,must,intro){if(!hasAI()||!canLook(avail()))return lookMsg(d,o,must,intro);lastReq={d,o,must};
+ try{const r=await aiLook(d,o,must);return{title:`${DAYS[d]}, ${o||'на каждый день'} · ИИ`,look:r.look,w:W(d),text:(intro?intro+'\n':'')+r.why}}catch(e){const m=lookMsg(d,o,must,intro);m.text='ИИ не ответил: '+e.message+'. Вариант по правилам:\n'+m.text;return m}}
+let aiGen={};
+let tessP=null;function loadTess(){return tessP||(tessP=new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';e.onload=()=>res(window.Tesseract);e.onerror=()=>{tessP=null;rej(new Error('не загрузился модуль распознавания'))};document.head.append(e)}))}
+async function ocrFile(file,setSt){const key=ls.get('aura_key');
+ if(hasAI()){setSt('Gemini читает состав с фото…');const im=(await prepPhoto(file,1600,false)).url;const t=await gem([{text:'Это фото упаковки косметики. Анализируй только то, что изображено. Верни ТОЛЬКО список ингредиентов (INCI) через запятую, как написано на упаковке. Ничего не добавляй от себя, не придумывай ингредиенты, цены и бренды. Если состава на фото нет или он не читается, верни слово НЕТ.'},{inline_data:{mime_type:'image/jpeg',data:im.split(',')[1]}}],{json:false});const tt=t.trim();if(!tt||/^нет\.?$/i.test(tt))throw new Error('состав на фото не найден');return tt}
+ if(key){setSt('ИИ читает состав с фото…');const im=(await prepPhoto(file,1600,false)).url;
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:'gpt-4o-mini',temperature:0,messages:[{role:'system',content:'Ты распознаёшь текст на упаковке косметики. Анализируй только то, что изображено на фото. Верни ТОЛЬКО список ингредиентов (INCI) через запятую, как написано на упаковке. Не добавляй ничего от себя, не придумывай ингредиенты, цены и бренды. Если состава на фото нет или он не читается, верни слово НЕТ.'},{role:'user',content:[{type:'image_url',image_url:{url:im}}]}]})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'ошибка ИИ '+r.status);const t=(j.choices?.[0]?.message?.content||'').trim();if(!t||t==='НЕТ')throw new Error('состав на фото не найден');return t}
+ setSt('Загружаю модуль распознавания (первый раз до минуты)…');const T=await loadTess();setSt('Читаю текст с фото…');
+ const im=(await prepPhoto(file,1800,false)).url,r=await T.recognize(im,'eng');return r.data.text}
+async function autoCut(file){const im=await loadImg(await readFile(file)),k=Math.min(1,440/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k);
+ const orig=document.createElement('canvas');orig.width=w;orig.height=h;orig.getContext('2d').drawImage(im,0,0,w,h);
+ const work=document.createElement('canvas');work.width=w;work.height=h;const x=work.getContext('2d');x.drawImage(orig,0,0);let removed=false;
+ try{const d=x.getImageData(0,0,w,h),p=d.data,TOL=42,bord=[];let r=0,g=0,b=0;for(let i=0;i<w;i++)bord.push(i,(h-1)*w+i);for(let j=0;j<h;j++)bord.push(j*w,j*w+w-1);
+  bord.forEach(q=>{r+=p[q*4];g+=p[q*4+1];b+=p[q*4+2]});const n=bord.length;r/=n;g/=n;b/=n;const near=q=>Math.abs(p[q*4]-r)<=TOL&&Math.abs(p[q*4+1]-g)<=TOL&&Math.abs(p[q*4+2]-b)<=TOL;
+  if(bord.filter(near).length/n>=.85){const seen=new Uint8Array(w*h),st=[];bord.forEach(q=>{if(near(q)&&!seen[q]){seen[q]=1;st.push(q)}});let rem=0;
+   while(st.length){const q=st.pop();rem++;const qx=q%w,qy=(q/w)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=qx+dx,ny=qy+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;const m=ny*w+nx;if(!seen[m]&&near(m)){seen[m]=1;st.push(m)}}}
+   const fr=rem/(w*h);if(fr>=.08&&fr<=.93){const lab=new Int32Array(w*h),sz=[0];let nl=0;for(let q0=0;q0<w*h;q0++){if(seen[q0]||lab[q0])continue;nl++;let c=0;const st2=[q0];lab[q0]=nl;while(st2.length){const q=st2.pop();c++;const qx=q%w,qy=(q/w)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=qx+dx,ny=qy+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;const m=ny*w+nx;if(!seen[m]&&!lab[m]){lab[m]=nl;st2.push(m)}}}sz.push(c)}
+    const mx=Math.max(...sz);for(let q=0;q<w*h;q++){if(seen[q]||sz[lab[q]]<mx*.08)p[q*4+3]=0}x.putImageData(d,0,0);removed=true}}}catch(e){}
+ return{orig,work,removed}}
+function exportCut(work){const w=work.width,h=work.height,d=work.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0){x0=0;y0=0;x1=w-1;y1=h-1}const pad=Math.round(Math.max(w,h)*.04);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
+ const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(work,x0,y0,o.width,o.height,0,0,o.width,o.height);
+ let u=o.toDataURL('image/webp',.9);if(!u.startsWith('data:image/webp'))u=o.toDataURL('image/png');return u}
+let selfie=null;
+async function selfieLocal(file){const im=await loadImg(await readFile(file)),W0=160,H0=Math.round(160*im.height/im.width),c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');x.drawImage(im,0,0,W0,H0);
+ const x0=Math.round(W0*.3),y0=Math.round(H0*.25),w=Math.round(W0*.4),h=Math.round(H0*.4),d=x.getImageData(x0,y0,w,h).data;let n=0,R=0,G=0,B=0,tot=0;
+ for(let i=0;i<d.length;i+=4){tot++;const r=d[i],g=d[i+1],b=d[i+2],cb=128-.1687*r-.3313*g+.5*b,cr=128+.5*r-.4187*g-.0813*b;if(cb>=77&&cb<=127&&cr>=133&&cr<=173&&r>g&&g>b*.8){n++;R+=r;G+=g;B+=b}}
+ if(n/tot<.2)throw new Error('кожа в центре кадра не нашлась. Сними лицо крупно, при дневном свете, без фильтров');R/=n;G/=n;B/=n;const L=.299*R+.587*G+.114*B,yb=(G-B)/(R+G+B),warm=yb>.05,light=L>165;
+ const idx=warm?(light?0:2):(light?1:3);return{idx,why:`Тон кожи ${warm?'тёплый':'холодный'}, ${light?'светлый':'глубокий'} (яркость ${Math.round(L)}, жёлтизна ${yb.toFixed(2)}). Это грубая оценка по цвету, на неё влияет свет.`}}
+async function selfieAI(file){const im=(await prepPhoto(file,700,false)).url;const j=parseJ(await gem([{text:'Это селфи. Определи сезонный цветотип внешности (0 весна, 1 лето, 2 осень, 3 зима) по подтону кожи, цвету волос и глаз. Верни JSON {"season":число,"why":"1-2 предложения по-русски: что именно ты увидела"}. Если лица нет, верни {"season":-1,"why":"лицо не найдено"}.'},{inline_data:{mime_type:'image/jpeg',data:im.split(',')[1]}}]));
+ if(!(j.season>=0&&j.season<=3))throw new Error(j.why||'лицо не найдено');return{idx:j.season,why:String(j.why||'')}}
+function selfieV(){return back('Цветотип по селфи')+`<p class="m" style="margin:-6px 4px 14px">Сфотографируйся при дневном свете, лицо крупно, без фильтров и макияжа. Фото нигде не сохраняется${hasAI()?' и уходит только в Gemini для анализа':', всё считается на твоём устройстве'}.</p><button class="btn ac" data-act="selfiepick">${ic('camera',20,1.8)}Сделать селфи или выбрать</button>`+(selfie?(selfie.err?`<div class="note w" style="margin-top:16px"><div>Не получилось: ${esc(selfie.err)}</div></div>`:selfie.busy?`<p class="m" style="margin:16px 4px">Анализирую…</p>`:`<div class="sc" style="margin-top:16px"><h3>Похоже на цветотип: ${SEAS[selfie.idx].n}</h3><p class="m" style="margin:6px 0 12px">${esc(selfie.why)}</p><div style="display:flex;margin-bottom:14px">${SEAS[selfie.idx].p.slice(0,6).map(c=>`<i style="flex:1;height:34px;background:${COL[c]}"></i>`).join('')}</div><button class="btn ac" data-act="selfieapply">Применить цветотип</button><p class="m" style="margin-top:10px">Это подсказка, а не точный анализ. Если не согласна, выбери цветотип вручную в профиле.</p></div>`):'')}
+const evDay=d=>(new Date(d+'T12:00:00').getDay()+6)%7;
+const evDiff=d=>Math.round((new Date(d+'T12:00:00')-new Date(new Date().toDateString()+' 12:00'))/864e5);
+const evDate=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+function nextEvents(){return U.events.filter(e=>evDiff(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))}
+function eventsV(){const L=nextEvents(),past=U.events.length-L.length;return back('События')+`<p class="m" style="margin:-6px 4px 14px">Добавь событие, и я подберу образ под повод и погоду в тот день. Повод определяется по названию: экзамен, свидание, офис, вечер, прогулка.</p>`+
+ `<div class="sc"><label class="fl"><span>Название</span><input id="e_t" placeholder="Например, экзамен по базам данных"></label><label class="fl"><span>Компания (по желанию)</span><input id="e_w" placeholder="Например, одногруппники"></label><label class="fl"><span>Дата</span><input id="e_d" type="date" value="${new Date(Date.now()+864e5).toISOString().slice(0,10)}"></label><button class="btn ac" data-act="evadd">${ic('plus',20,2)}Добавить событие</button><button class="btn t" style="margin-top:8px" data-act="evics">${ic('cal',19,1.8)}Загрузить из календаря (.ics)</button><p class="m" style="margin-top:8px">В Google Календаре: Настройки, Импорт и экспорт, Экспорт. Потом выбери файл .ics.</p></div>`+
+ (L.length?'<h2>Ближайшие</h2>'+L.map(e=>`<div class="sc row" style="align-items:center"><div><h3>${esc(e.title)}</h3><div class="m">${evDate(e.date)}${parseOcc(e.title)?', повод: '+parseOcc(e.title).toLowerCase():''}</div></div><button class="sm fx" data-evlook="${e.id}">Образ</button><button class="rb fx" style="background:var(--bg)" data-evdel="${e.id}" aria-label="Удалить">${ic('trash',18)}</button></div>`).join(''):empty('cal','Событий пока нет','Добавь экзамен, свидание или встречу, и образ подберётся заранее.'))+(past?`<p class="m" style="text-align:center;margin-top:10px">Прошедших событий: ${past}</p>`:'')}
+function evCard(){const e=nextEvents()[0];if(!e)return`<button class="li" data-go="events"><div class="ib b2">${ic('cal',24)}</div><div><h3>События</h3><div class="m">Добавь экзамен или встречу, подберу образ заранее</div></div><span class="cv">${ic('chev',20)}</span></button>`;
+ const dd=evDiff(e.date);return`<button class="li" data-go="events"><div class="ib b2">${ic('cal',24)}</div><div><h3>${esc(e.title)}</h3><div class="m">${dd===0?'Сегодня':dd===1?'Завтра':evDate(e.date)}${parseOcc(e.title)?', '+parseOcc(e.title).toLowerCase():''}</div></div><span class="cv">${ic('chev',20)}</span></button>`}
+let cut=null;
+function cutV(){if(!cut)return back('Ножницы')+'<p class="m">Сначала выбери фото вещи.</p>';return back('Ножницы')+`<p class="m" style="margin:-6px 4px 12px">Обведи вещь пальцем по контуру: всё снаружи удалится. Стёркой убери мелкие остатки, «Вернуть» возвращает лишнее.</p><div class="cutbox"><canvas id="cv"></canvas></div><div class="chips w" style="margin:14px 0 8px"><button class="chip on" data-tool="lasso">${ic('cut',18)}Обвести</button><button class="chip" data-tool="erase">${ic('eraser',18)}Стёрка</button><button class="chip" data-tool="restore">${ic('restore',18)}Вернуть</button></div><label class="fl" id="szw" hidden><span>Размер кисти</span><input id="sz" type="range" min="8" max="64" value="${cut.size}"></label><div class="row"><button class="btn o" data-act="cutundo">Отменить шаг</button><button class="btn o" data-act="cutreset">Сначала</button></div><button class="btn ac" style="margin-top:12px" data-act="cutdone">${ic('check',20,2.2)}Готово</button>`}
+function setupCut(){const cv=$('#cv');if(!cut||!cv)return;const W0=cut.work.width,H0=cut.work.height;cv.width=W0;cv.height=H0;const ctx=cv.getContext('2d'),wx=cut.work.getContext('2d');cut.pts=[];cut.drawing=false;cut.tool='lasso';
+ const chk=document.createElement('canvas');chk.width=W0;chk.height=H0;{const c=chk.getContext('2d'),q=14;c.fillStyle='#fff';c.fillRect(0,0,W0,H0);c.fillStyle='#EFEFEC';for(let y=0;y<H0;y+=q)for(let x=0;x<W0;x+=q)if(((x+y)/q)%2==0)c.fillRect(x,y,q,q)}
+ const draw=()=>{ctx.drawImage(chk,0,0);ctx.drawImage(cut.work,0,0);if(cut.tool==='lasso'&&cut.pts.length>1){ctx.beginPath();cut.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ac');ctx.lineWidth=3*W0/360;ctx.setLineDash([10,7]);ctx.stroke();ctx.setLineDash([])}};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W0/r.width,(e.clientY-r.top)*H0/r.height]};
+ const snap=()=>{cut.hist.push(wx.getImageData(0,0,W0,H0));if(cut.hist.length>20)cut.hist.shift()};
+ const seg=(a,b)=>{const sc=W0/cv.getBoundingClientRect().width;wx.save();if(cut.tool==='erase')wx.globalCompositeOperation='destination-out';else wx.strokeStyle=wx.createPattern(cut.orig,'no-repeat');wx.lineWidth=cut.size*sc;wx.lineCap='round';wx.lineJoin='round';wx.beginPath();wx.moveTo(a[0],a[1]);wx.lineTo(b[0],b[1]);wx.stroke();wx.restore()};
+ cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cut.drawing=true;const p=pt(e);cut.last=p;cut.pts=[p];if(cut.tool!=='lasso'){snap();seg(p,[p[0]+.01,p[1]])}draw()};
+ cv.onpointermove=e=>{if(!cut.drawing)return;e.preventDefault();const p=pt(e);if(cut.tool==='lasso')cut.pts.push(p);else{seg(cut.last,p);cut.last=p}draw()};
+ const end=()=>{if(!cut.drawing)return;cut.drawing=false;if(cut.tool==='lasso'&&cut.pts.length>8){snap();wx.save();wx.globalCompositeOperation='destination-in';wx.beginPath();cut.pts.forEach((q,i)=>i?wx.lineTo(q[0],q[1]):wx.moveTo(q[0],q[1]));wx.closePath();wx.fill();wx.restore()}cut.pts=[];draw()};
+ cv.onpointerup=end;cv.onpointercancel=end;
+ document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{cut.tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('on',x===b));$('#szw').hidden=cut.tool==='lasso'});
+ $('#sz').oninput=e=>{cut.size=+e.target.value};
+ cut.undo=()=>{const h=cut.hist.pop();if(h){wx.putImageData(h,0,0);draw()}};cut.reset=()=>{snap();wx.putImageData(cut.init,0,0);draw()};draw()}
+function pickFile(cb,acc){const i=document.createElement('input');i.type='file';i.accept=acc||'image/*';i.onchange=()=>{if(i.files[0])cb(i.files[0])};i.click()}
+
+/* ===== UI-утилиты ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ===== экраны ===== */
+/* ===== иконки ===== */
+const CL0='M7 15a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 6.5a4.5 4.5 0 0 1 0 8.5z';
+const IC={home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+spark:'<path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+hanger:'<path d="M12 8V6.5a2 2 0 1 1 2 2"/><path d="M12 8l9 6.2a1.4 1.4 0 0 1-.8 2.5H3.8A1.4 1.4 0 0 1 3 14.200z"/>',
+chat:'<path d="M4 5.5h16v11H9.5L5 20.500V16.500H4z"/>',
+drop:'<path d="M12 3s6.5 6.5 6.5 11.200a6.500 6.500 0 0 1-13 0C5.500 9.500 12 3 12 3z"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',trash:'<path d="M4 7h16M9.500 7V4h5v3M6 7l1 13h10l1-13"/>',
+camera:'<path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13.500" r="3.200"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+search:'<circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',chev:'<path d="M9 5l7 7-7 7"/>',
+refresh:'<path d="M20 11a8 8 0 1 0-2.300 5.700M20 4.500V11h-6.500"/>',pin:'<path d="M12 21s7-5.800 7-11a7 7 0 0 0-14 0c0 5.200 7 11 7 11z"/><circle cx="12" cy="10" r="2.400"/>',
+lip:'<path d="M8 21v-9h8v9zM9 12V8l6-4v8"/>',tee:'<path d="M8.500 4l3.500 2 3.500-2L21 7.500 18 10.500l-2-1V20H8V9.500l-2 1L3 7.500z"/>',
+up:'<path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/>',out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/>',
+pcloud:'<circle cx="8.500" cy="8" r="2.800"/><path d="M8.500 2.500v1M3 8h1M4.600 4.100l.7.7M12.400 4.100l-.7.7"/><path d="M8 20a3.800 3.800 0 0 1-.4-7.600A5 5 0 0 1 17 11.500 4.300 4.300 0 0 1 17 20z"/>',
+cloud:'<path d="M7 18.500a4.200 4.200 0 0 1-.5-8.370A5.700 5.700 0 0 1 17.500 9 4.800 4.800 0 0 1 17.500 18.500z"/>',
+rain:'<path d="'+CL0+'"/><path d="M8.500 18l-1 2.500M12.500 18l-1 2.500M16.500 18l-1 2.500"/>',
+snow:'<path d="'+CL0+'"/><path d="M8 19h.01M12 19h.01M16 19h.01M10 21.500h.01M14 21.500h.01"/>',
+storm:'<path d="'+CL0+'"/><path d="M12.500 15l-2 3.500h3L11.500 22"/>',fog:'<path d="M4 8h16M6 12h12M4 16h16M7 20h10"/>',dash:'<path d="M8 12h8"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',face:'<circle cx="12" cy="12" r="9"/><path d="M8.500 14.500c1 1.600 2 2.200 3.500 2.200s2.500-.6 3.500-2.200M9 9.500h.01M15 9.500h.01"/>',wash:'<path d="M5 4h14v16H5zM5 8h14"/><circle cx="12" cy="14" r="3.200"/>',cut:'<circle cx="6" cy="6" r="2.800"/><circle cx="6" cy="18" r="2.800"/><path d="M8.200 7.600L20 17.500M8.200 16.400L20 6.500"/>',eraser:'<path d="M7 20h13M5.500 15.500l9-9 5 5-7.500 7.500H8.500z"/>',restore:'<path d="M4 12a8 8 0 1 1 2.600 5.900M4 19v-5.500h5.500"/>'};
+const ic=(n,s=22,w=1.7)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const wmoI=c=>c==0?'sun':(c==1||c==2)?'pcloud':c==3?'cloud':(c==45||c==48)?'fog':(c>=51&&c<=67)?'rain':(c>=71&&c<=77)?'snow':(c>=80&&c<=82)?'rain':(c==85||c==86)?'snow':c>=95?'storm':'cloud';
+const unk={t:15,tmax:15,tmin:15,desc:'Нет данных о погоде',icon:'dash',uv:3,rain:false,known:false};
+const PAL=[{ac:'#E04A35',ac2:'#F2B01E',bg:'#FFF3E8'},{ac:'#7357D6',ac2:'#3FB0E6',bg:'#F2EFFF'},{ac:'#C2501F',ac2:'#E3A21A',bg:'#FFF0DE'},{ac:'#0B7A5C',ac2:'#D6336C',bg:'#E8F6F0'}];
+const tcol=w=>!w.known?'#fff':w.t<=0?'#CFE4FF':w.t<=9?'#D4EEF8':w.t<=17?'#E0F1D2':w.t<=25?'#FFEDB8':'#FFD5BE';
+function mix(hex,k){const n=parseInt((hex||'#888888').slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(v*k+255*(1-k));return`rgb(${f(r)},${f(g)},${f(b)})`}
+function domTint(look){const m=lookMain(look),a=m.find(i=>!isNeu(i.col))||m[0];return mix(COL[a?.col]||'#D8C3A5',.24)}
+const dateStr=()=>new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+const wxIcon=(w,s=20)=>ic(w.icon,s,1.6);
+
+/* ===== общие куски ===== */
+function toast(t){document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2300)}
+function sheet(html,onMount){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div><div class="hn"></div>${html}</div>`;document.body.append(d);d.onclick=e=>{if(e.target===d)d.remove()};onMount&&onMount(d);return d}
+function confirmD(title,text,yes='Удалить'){return new Promise(res=>{const d=sheet(`<h2 style="margin-top:0">${esc(title)}</h2><p class="m" style="font-size:14.5px">${esc(text)}</p><div class="row" style="margin-top:20px"><button class="btn o" id="n">Отмена</button><button class="btn" id="y" style="background:var(--bad)">${yes}</button></div>`);d.querySelector('#n').onclick=()=>{d.remove();res(false)};d.querySelector('#y').onclick=()=>{d.remove();res(true)};d.addEventListener('click',e=>{if(e.target===d)res(false)})})}
+const flat=(l,w)=>{let S=l.outer?[['top',0,0,135,135],['outer',125,0,95,95],['acc1',225,0,70,70],['bottom',8,150,150,235],['bag',188,100,92,105],['acc2',205,210,50,45],['acc3',258,210,38,45],['shoes',178,262,112,112]]:[['top',0,0,170,170],['bottom',8,150,150,235],['acc1',195,0,95,90],['bag',188,95,92,110],['acc2',205,210,50,45],['acc3',258,210,38,45],['shoes',178,262,112,112]];if(l.top&&l.top.kind==='dress')S=S.map(x=>x[0]==='top'?['top',0,20,170,300]:x);
+ return`<div class="flat" style="width:${w||'78%'};max-width:${typeof w==='number'?w+'px':'100%'}">`+S.map(([k,x,y,ww,h])=>l[k]?`<div style="left:${x/3}%;top:${y/4}%;width:${ww/3}%;height:${h/4}%">${pic(l[k])}</div>`:'').join('')+'</div>'};
+const stage=(r,w,extra='')=>`<div class="stage" style="--tn:${domTint(r.look)}"><span class="wx">${wxIcon(w)}<b>${w.known?(w.now??w.t)+'°':'—'}</b>${esc(w.desc)}</span>${flat(r.look)}<div class="tg">${lookTags(r.w,U.profile.season,r.look).map(t=>`<span>${t}</span>`).join('')}</div>${extra}</div>`;
+const dayStrip=(sel,wx)=>{const t=todayIdx();return'<div class="wk">'+DAYS.map((d,i)=>{const w=W(i);return`<button class="dy ${i==sel?'on':''} ${i==t?'td':''}" data-day="${i}" style="background:${wx?tcol(w):'#fff'}"><small>${d}</small>${wx?wxIcon(w,20):''}<b>${wx?(w.known?w.t+'°':'—'):new Date(Date.now()+((i-t+7)%7)*864e5).getDate()}</b></button>`}).join('')+'</div>'};
+const empty=(i,t,x,btn,act)=>`<div class="empty"><div class="e">${ic(i,34,1.5)}</div><h2>${t}</h2><p class="m" style="max-width:300px;margin:0 auto">${x}</p>${btn?`<button class="btn ac" data-go="${act}">${ic('plus',20,2)}${btn}</button>`:''}</div>`;
+IC.feed='<rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/>';
+const TABS=[['home','home','Главная'],['ward','hanger','Гардероб'],['plus','plus','Создать'],['feed','feed','Лента'],['care','drop','Уход']];
+const NAVP=['home','ward','feed','care','gen','styl'];
+const back=t=>`<div class="bar"><button class="rb" data-act="back" aria-label="Назад">${ic('back',22,2)}</button><b>${t}</b></div>`;
+const wxErr=()=>wState.error?`<div class="note w" style="margin-top:12px"><div style="flex:1">${esc(wState.error)}</div><button class="link" data-act="wref" style="padding:0;color:var(--ink);font-weight:600">Повторить</button></div>`:'';
+function seasonPicker(){return SEAS.map((s,i)=>`<button class="sea ${U.profile.season==i?'on':''}" data-season="${i}"><div class="sw">${s.p.slice(0,4).map(c=>`<i style="background:${COL[c]}"></i>`).join('')}</div><div style="flex:1"><h3>${s.n}</h3><div class="m">${s.b}</div></div>${U.profile.season==i?`<span style="color:var(--ac)">${ic('check',22,2.4)}</span>`:''}</button>`).join('')}
+const skinPicker=()=>'<div class="chips w">'+SKIN.map(s=>`<button class="chip ${U.profile.skin==s?'on':''}" data-skin="${s}">${s}</button>`).join('')+'</div>';
+const field=(id,label,val='',type='text',ph='')=>`<label class="fl"><span>${label}</span><input id="${id}" type="${type}" value="${esc(val)}" placeholder="${ph}"></label>`;
+
+function banner(){let b=$('#bn');if(!b){b=document.createElement('div');b.id='bn';$('#app').prepend(b)}
+ const msg=!storageOk?'Браузер не даёт сохранять данные (похоже на предпросмотр). Всё пропадёт при закрытии. Открой файл напрямую в Chrome.':'';b.style.display=msg?'block':'none';b.textContent=msg}
+let lastPage='';
+function render(){banner();const v=$('#view'),nav=$('#nav'),fab=$('#fab');{const P=PAL[U?U.profile.season:2],r=document.documentElement.style;const dk=applyTheme(),m=U&&U.profile.gender==='m';r.setProperty('--ac',m?(dk?'#5E9A88':'#3D6B5E'):(dk?'#E58592':'#D96B78'));r.setProperty('--ac2',m?'#9CC3B5':'#E9B7C0');r.setProperty('--bg',dk?'#0F1115':'#F6F7F9')}
+ if(!acc){nav.hidden=true;fab.hidden=true;return authView(v)}
+ if(U.onb){nav.hidden=true;fab.hidden=true;return onbView(v)}
+ v.style.padding='';if(route().split('/')[0]==='styl')v.style.paddingBottom='0';const r=route().split('/'),page=r[0]||'home',tab=NAVP.includes(page);nav.hidden=!tab;fab.hidden=page!=='ward'||!U.items.length;
+ if(tab)nav.innerHTML=TABS.map(t=>t[0]==='plus'?`<button class="nb pl ${page==='gen'||page==='styl'?'on':''}" id="nbp" aria-label="Создать">${ic('plus',26,2.2)}</button>`:`<button class="nb ${t[0]===page?'on':''}" data-tab="${t[0]}" aria-label="${t[2]}">${ic(t[1],22,1.8)}</button>`).join('');
+ fab.innerHTML=`<button data-go="add">${ic('plus',22,2.2)}Добавить</button>`;
+ if(page==='cut'&&$('#cv'))return;const key=route(),sy=v.scrollTop,fn={events:eventsV,selfie:selfieV,cut:cutV,home:homeV,gen:genV,ward:wardV,styl:stylV,care:careRoot,profile:profileV,city:cityV,add:addV,sec:secV,my:myV,check:checkV,fabric:fabricV,build:buildV,mq:mqV,feed:feedV,wish:wishV,trip:tripV,stats:statsV,cal:calV,compat:compatV,more:moreV}[page]||homeV;
+ v.innerHTML=fn(r[1]);bind(v);bind(nav);bind(fab);{const pb=$('#nbp');if(pb)pb.onclick=plusSheet}if(page==='cut')setupCut();if(page==='build')setupBuild();
+ if(key!==lastPage){lastPage=key;v.classList.remove('in');void v.offsetWidth;v.classList.add('in');v.scrollTop=0}else v.scrollTop=sy;
+ if(page==='styl'&&msgs.length>1)v.scrollTop=v.scrollHeight}
+
+/* ===== вход ===== */
+let authMode='login',authErr='';
+function authView(v){const reg=authMode==='reg';
+ v.style.padding='0';v.innerHTML=`<div style="background:linear-gradient(150deg,#ECE8F6,#F8E8EE);color:#14161B;padding:56px 26px 44px;border-radius:0 0 40px 40px;position:relative;overflow:hidden"><i style="position:absolute;right:-50px;top:-40px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.18)"></i><i style="position:absolute;right:50px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(0,0,0,.12)"></i><div style="font-weight:800;font-size:64px;letter-spacing:-.06em;line-height:.9">Aura</div><p style="color:#5a5566;margin-top:14px;font-size:16px;max-width:260px;position:relative">Гардероб, образы и уход в одном приложении</p></div><div style="padding:28px 22px 30px"><h2 style="margin:0 0 18px">${reg?'Создай профиль':'Войди в профиль'}</h2>${reg?field('a_n','Имя'):''}${field('a_e','E-mail','','email','name@mail.com')}${field('a_p','Пароль','','password',reg?'Минимум 8 символов':'Пароль')}${reg?'<div id="pwm" class="pwm"></div>':''}${reg?field('a_p2','Повтори пароль','','password')+genderReg():''}<div class="err">${authErr}</div><button class="btn ac" id="a_go">${reg?'Зарегистрироваться':'Войти'}</button><div style="text-align:center;margin-top:10px"><button class="link" id="a_sw">${reg?'Уже есть профиль? Войти':'Нет профиля? Зарегистрироваться'}</button></div></div>`;
+ authExtra(reg);
+ $('#a_sw').onclick=()=>{authMode=reg?'login':'reg';authErr='';render()};
+ $('#a_go').onclick=async()=>{const e=$('#a_e').value.trim(),p=$('#a_p').value;
+  if(reg&&$('#a_n').value.trim().length<2)return fail('Введи имя, минимум 2 буквы.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return fail('Проверь e-mail: он выглядит неверно.');if(reg){if(!regGender)return fail('Выбери пол.');const pe=pwCheck(p,e);if(pe)return fail(pe)}else if(!p)return fail('Введи пароль.');if(reg&&p!==$('#a_p2').value)return fail('Пароли не совпадают.');
+  const er=reg?await register($('#a_n').value,e,p):await login(e,p);if(er)return fail(er);authErr='';resetNav();v.style.padding='';render()};
+ function fail(t){authErr=t;const x=$('.err');x.textContent=t}}
+function onbView(v){v.style.padding='';v.innerHTML=`<h1>${esc(U.profile.name)}, настроим Aura под тебя</h1><p class="m" style="margin-top:10px;font-size:14px">Цветотип влияет на подбор образов, тип кожи на уход. Позже всё меняется в профиле.</p>${genderBlock()}<h2>Цветотип</h2>${seasonPicker()}${subPicker()}<h2>Тип кожи</h2>${skinPicker()}${hairBlock()}<p class="m" style="margin:18px 0 20px">Город для погоды: ${esc(U.profile.city)}. Его можно сменить в профиле.</p><button class="btn ac" data-act="onb">Готово</button>`;bind(v)}
+
+/* ===== главная и образы ===== */
+function homeV(){const w=W(todayIdx()),ok=canLook(avail()),p=U.profile,r=ok?recToday(buildLook(avail(),w,seed,p.season)):null,h=new Date().getHours(),hi=h<6?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+ return`<div class="hd"><div><p class="sub">${dateStr()}</p><h1>${hi},<br>${esc(p.name)||'Aura'}</h1></div><button class="avatar" data-go="profile" aria-label="Профиль">${p.avatar?`<img src="${p.avatar}" alt="">`:esc((p.name||'A')[0].toUpperCase())}</button></div>`+
+ (r?stage(r,w)+`<div class="row" style="margin-top:10px"><button class="btn" data-act="reroll">${ic('refresh',20,2)}Другой образ</button><button class="btn o" data-tab="styl">Спросить стилиста</button></div>${checklist(r)}`
+  :`<div class="sc" style="padding:8px">${empty('hanger','Соберём образ на сегодня','Добавь первую вещь. Сфотографируй её, фон я уберу сама.','Добавить вещь','add')}</div>`)+wxErr()+
+ `${evCard()}<h2>Погода на неделю <span class="m" style="font-weight:400;font-size:13px">${esc(p.city)}</span></h2>${dayStripHome()}<h2>Уход</h2><button class="li sc hl" data-tab="care" style="border:0;text-align:left"><div class="ib" style="background:rgba(255,255,255,.22);color:#fff">${ic('drop',24)}</div><div><h3>${U.cosm.care.length?'Средств ухода: '+U.cosm.care.length:'Добавь первое средство'}</h3><div class="m">Проверка состава и план на неделю</div></div><span style="color:#fff">${ic('chev',20)}</span></button>`+moreCards()}
+const ready={};
+function checklist(r){const its=lookAll(r.look);if(!its.length)return'';const today=new Date().toDateString();if(ready.day!==today){Object.keys(ready).forEach(k=>delete ready[k]);ready.day=today}const rd=ready,n=its.filter(i=>rd[i.id]).length;
+ return`<h2>Собраться за 5 минут <span class="m" style="font-weight:400;font-size:13px">${n} из ${its.length}</span></h2>`+its.map(i=>`<div class="ck ${rd[i.id]?'on':''}" role="button" tabindex="0" data-rdy="${i.id}"><span class="bx">${rd[i.id]?ic('check',16,3):''}</span><span class="th">${pic(i)}</span><span class="nm">${esc(i.name)}</span><button class="sm" data-wash="${i.id}">В стирку</button></div>`).join('')+(n===its.length?`<button class="btn ac" data-act="wore" style="margin-top:6px">${ic('check',20,2.2)}Надела, отметить в гардеробе</button>`:`<p class="m" style="margin:6px 4px">Отметь вещи, которые чистые и поглажены. Грязную отправь «В стирку»: я заменю её другой.</p>`)}
+function dayStripHome(){const t=todayIdx();return'<div class="wk">'+DAYS.map((d,i)=>{const w=W(i);return`<button class="dy ${i==t?'td':''}" data-gday="${i}" style="background:${tcol(w)}"><small>${d}</small>${wxIcon(w,20)}<b>${w.known?w.t+'°':'—'}</b></button>`}).join('')+'</div>'}
+function genV(){const w=W(genDay),ok=canLook(avail()),p=U.profile,ai=aiGen[genDay+'|'+p.season+'|'+seed+'|'+U.items.length],r=ai?{look:ai.look,w}:(ok?planWeek()[genDay]:null);
+ return`<div class="hd"><div><p class="sub">${esc(p.city)}, цветотип ${SEAS[p.season].n.toLowerCase()}</p><h1>Образы<br>на неделю</h1></div></div>${dayStrip(genDay,true)}<div style="height:14px"></div>`+
+ (!r?`<div class="sc" style="padding:8px">${empty('hanger','Пока нечего собирать','Добавь в гардероб верх или низ, и я соберу образ под погоду и цветотип.','Добавить вещь','add')}</div>`:
+ stage(r,w)+`<div class="sc" style="margin-top:10px"><h3 style="margin-bottom:6px">Почему так${ai?' (подобрал ИИ)':''}</h3><p style="font-size:14.5px;line-height:1.5">${ai?esc(ai.why):explain(r.look,r.w,null,p.season)}</p><p class="m" style="margin-top:10px">${lookAll(r.look).map(i=>esc(i.name)).join(', ')}</p></div>${hasAI()?`<button class="btn t" style="margin-top:10px" data-act="aigen">${ic('spark',19,2)}Образ от ИИ</button>`:''}<div class="row" style="margin-top:10px"><button class="btn" data-act="reroll">${ic('refresh',20,2)}Пересобрать</button><button class="btn o" data-act="today">Сегодня</button></div>`)+wxErr()}
+
+/* ===== гардероб ===== */
+function wardV(){const L=U.items,list=wardGroup==='Все'?L:L.filter(i=>GROUP[i.kind]===wardGroup),G=['Все','Верх','Второй слой','Низ','Комплекты','Обувь','Сумки','Аксессуары'];
+ return`<div class="hd"><div><p class="sub">${L.length?'Нажми на вещь, чтобы открыть':'Пока пусто'}</p><h1>Гардероб</h1></div>${L.length?`<div class="big" style="font-size:48px;color:var(--ac)">${L.length}</div>`:''}</div>`+(!L.length?`<div class="sc" style="padding:8px">${empty('hanger','Здесь появятся твои вещи','Сфотографируй вещь на однотонном светлом фоне, остальное я сделаю сама: уберу фон и подберу к ней образы.','Добавить вещь','add')}</div>`:
+ forgotCard()+`<div class="chips">${G.map(g=>`<button class="chip ${g==wardGroup?'on':''}" data-group="${g}">${g}</button>`).join('')}</div><div class="grid" style="margin-top:14px">${list.map(i=>{const f=sScore(i.col,U.profile.season);return`<div class="tile${i.dirty?' dirty':''}" role="button" tabindex="0" data-item="${i.id}" style="--tt:${mix(COL[i.col],.4)}">${f?`<span class="fit" style="color:${f>0?'var(--ok)':'var(--warn)'}">${f>0?'твой цвет':'не твой цвет'}</span>`:''}<button class="x" data-del="${i.id}" aria-label="Удалить">${ic('trash',17)}</button><div class="pic">${pic(i)}</div><h3>${esc(i.name)}</h3><div class="m">${subline(i)}${i.dirty?', в стирке':''}${i.wear?', надета '+i.wear+' р.':''}</div></div>`}).join('')}</div>${list.length?'':'<p class="m" style="text-align:center;padding:30px">В этой категории пусто</p>'}`)}
+function forgotList(){return avail().filter(i=>['top','dress','outer','skirt','pants','boots','shoes','bag'].includes(i.kind)).sort((a,b)=>(a.wear||0)-(b.wear||0)||(a.last||0)-(b.last||0))}
+function forgotCard(){const f=forgotList();if(f.length<3)return'';const z=f.filter(i=>!i.wear),top=f.slice(0,3);return`<div class="sc hl" style="margin-bottom:14px"><h3>Забытые вещи</h3><p class="m" style="margin:4px 0 12px">${z.length?`Ни разу не отмечено ношение: ${z.length}. `:''}Дольше всего ждут: ${top.map(i=>esc(i.name)).join(', ')}.</p><button class="btn" style="background:rgba(255,255,255,.95);color:var(--ink);min-height:48px" data-act="forgot">${ic('spark',19,2)}Образ из забытой вещи</button></div>`}
+function strongCount(id){return combos(U.items,mid,null,null,U.profile.season).filter(c=>c.score>=5&&c.main.some(i=>i.id==id)).length}
+function itemSheet(id){const it=U.items.find(i=>i.id==id);if(!it)return;const s=U.profile.season,sc=sScore(it.col,s),c=CARE[it.mat];
+ const d=sheet(`<div class="stage" style="--tn:${mix(COL[it.col],.24)};padding:22px"><div class="flat" style="width:150px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))">${pic(it)}</div></div><h2 style="margin:18px 0 2px">${esc(it.name)}</h2><p class="m">${itemMeta(it)}</p><div class="note ${sc>0?'ok':sc<0?'w':''}" style="margin-top:14px">${sc>0?`Цвет «${it.col}» есть в палитре твоего цветотипа (${SEAS[s].n.toLowerCase()}).`:sc<0?`Цвет «${it.col}» не из палитры цветотипа (${SEAS[s].n.toLowerCase()}). Носи его с нейтральными вещами и подальше от лица.`:`Цвет «${it.col}» нейтральный и подходит к любому цветотипу.`}</div>${c?'<h2 style="margin-top:22px">Как ухаживать</h2>'+c.map((t,i)=>`<div class="f"><span class="m" style="flex:none;width:76px">${CL[i]}</span><span style="font-size:14.5px">${t}</span></div>`).join(''):''}<div class="note" style="margin-top:10px">Входит в ${strongCount(it.id)} сильных образов. Надета: ${it.wear||0} р.</div><button class="btn t" id="d_wash" style="margin-top:12px">${ic('wash',19,1.8)}${it.dirty?'Вернуть из стирки':'Отправить в стирку'}</button><button class="btn d" id="d_del" style="margin-top:8px">${ic('trash',19)}Удалить вещь</button>`);
+ d.querySelector('#d_del').onclick=()=>{d.remove();delItem(id)};d.querySelector('#d_wash').onclick=()=>{it.dirty=!it.dirty;save();d.remove();render();toast(it.dirty?'В стирке: в образах не участвует':'Вещь снова в гардеробе')}}
+async function delItem(id){const it=U.items.find(i=>i.id==id);if(it&&await confirmD('Удалить вещь?',`«${it.name}» пропадёт из гардероба и образов.`)){U.items=U.items.filter(i=>i.id!=id);save();render();toast('Вещь удалена')}}
+function addV(){const a=addState=addState||{kind:'top',group:'Верх',sub:'футболка',mat:'хлопок',season:'всесезон',style:'кэжуал',hard:'',neck:'',col:'беж',name:'',img:null,removed:null,busy:false};
+ return back('Новая вещь')+`<div class="photo ${a.img?'has':''}" id="ph" role="button" tabindex="0">${a.busy?'<span>Убираю фон…</span>':a.img?`<img src="${a.img}" alt="">`:`<div style="width:64px;height:64px;border-radius:22px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center">${ic('camera',30,1.6)}</div><b style="color:var(--ink);font-size:16px">Сфотографировать или выбрать</b><span style="font-size:13.5px;max-width:250px">Лучше на однотонном светлом фоне: стол, простыня, стена</span>`}</div>${a.img&&cut?`<button class="btn ${a.removed===false?'ac':'t'}" style="margin:6px 0" data-go="cut">${ic('cut',20,1.9)}Ножницы: убрать лишнее</button>`:''}${a.removed===true?`<div class="note ok">${ic('check',20,2.2)}<div>Фон убран автоматически. Если остались лишние детали, поправь их ножницами.</div></div>`:a.removed===false?`<div class="note w"><div>Автоматически фон убрать не вышло: он пёстрый. Нажми «Ножницы» и обведи вещь по контуру.</div></div>`:''}${addForm(a)}<h2>Цвет: ${a.col}</h2><div style="display:flex;flex-wrap:wrap;gap:12px">${Object.entries(COL).map(([n,h])=>`<button class="sw2 ${n==a.col?'on':''}" style="background:${h}" data-col="${n}" aria-label="${n}"></button>`).join('')}</div><button class="btn ac" style="margin-top:28px" data-act="saveitem" ${a.busy?'disabled':''}>Добавить в гардероб</button>`}
+
+/* ===== стилист ===== */
+function stylV(){const qs=['Что надеть на экзамен?','Образ на свидание','Образ вокруг серой юбки','Что ни с чем не сочетается?','Чего не хватает в гардеробе?'];
+ if(!msgs.length)msgs.push({text:'Привет! Я подберу образ из твоих вещей под погоду, повод и цветотип. Выбери повод и день или спроси ниже.'});
+ return`<div class="hd"><div><p class="sub">${hasAI()?'Образы подбирает ИИ':'Подбор по правилам, без интернета'}</p><h1>Стилист</h1></div></div><div class="chips">${OCC.map(o=>`<button class="chip ${o==stOcc?'on':''}" data-occ="${o}">${o}</button>`).join('')}</div><div style="height:12px"></div>${dayStrip(stDay,true)}<button class="btn ac" style="margin-top:14px" data-act="gen">${ic('spark',20,2)}Подобрать образ</button><h2>Чат</h2>`+
+ msgs.map(m=>`<div class="bub ${m.me?'me':''}">${m.title?`<h3>${m.title}</h3>`:''}${m.look?stage({look:m.look,w:m.w||unk},m.w||unk):''}<div style="white-space:pre-line">${m.text||''}</div>${m.look?`<button class="btn t" style="margin-top:10px;min-height:44px" data-act="again">Другой вариант</button>`:''}</div>`).join('')+
+ `<div class="dock"><div class="chips" style="margin-bottom:10px">${qs.map((q,i)=>`<button class="chip" data-q="${i}">${q}</button>`).join('')}</div><div class="row"><input id="st_in" placeholder="Спроси стилиста" aria-label="Вопрос стилисту"><button class="send" data-act="send" aria-label="Отправить">${ic('up',22,2.2)}</button></div></div>`}
+function lookMsg(d,o,must,intro){if(!canLook(avail()))return{text:'В гардеробе пока нет вещей для образа. Добавь хотя бы верх или низ.'};lastReq={d,o,must};const r=buildLook(avail(),W(d),seed,U.profile.season,o,must);
+ return{title:`${DAYS[d]}, ${o||'на каждый день'}`,look:r.look,w:r.w,text:(intro?intro+'\n':'')+explain(r.look,r.w,o,U.profile.season)}}
+
+/* ===== уход ===== */
+function careRoot(){const c=(i,t,s,r,k)=>`<button class="li" data-go="${r}"><div class="ib ${k||''}">${ic(i,24)}</div><div><h3>${t}</h3><div class="m">${s}</div></div><span class="cv">${ic('chev',20)}</span></button>`;
+ return`<div class="hd"><div><p class="sub">Косметика и ткани</p><h1>Уход</h1></div></div>${c('drop','Уходовая косметика','Мои средства, проверка состава, план на неделю','sec/care')}${c('lip','Декоративная косметика','Помада, тон, тени: мои и проверка состава','sec/deco','b2')}${c('spark','Совместимость средств','Проверь вечернюю рутину на конфликты активов','compat')}${c('tee','Уход за одеждой','Как стирать и хранить вещи из гардероба','fabric','b3')}`}
+function secV(s){const t=s==='care'?'Уходовая косметика':'Декоративная косметика',c=(i,a,b,r)=>`<button class="li" data-go="${r}"><div class="ib">${ic(i,24)}</div><div><h3>${a}</h3><div class="m">${b}</div></div><span class="cv">${ic('chev',20)}</span></button>`;return back(t)+c('hanger','Моя косметика','Сейчас: '+U.cosm[s].length,'my/'+s)+c('camera','Проверить состав','Фото упаковки или текст, разберу по правилам','check/'+s)}
+function myV(s){const L=U.cosm[s];if(!L.length)return back('Моя косметика')+`<div class="sc" style="padding:8px">${empty(s==='care'?'drop':'lip','Пока ничего нет','Проверь состав средства и добавь его сюда. Для ухода я сама составлю безопасный план на неделю.','Проверить состав','check/'+s)}</div>`;
+ let h=back('Моя косметика')+L.map(c=>`<div class="sc row" style="align-items:flex-start"><div><h3>${esc(c.name)}</h3><div class="m">${[c.category,c.brand].filter(Boolean).map(esc).join(', ')}</div>${c.acts.length?`<div class="chips w" style="margin-top:10px;gap:6px">${c.acts.map(a=>`<span class="chip" style="background:var(--acs);padding:5px 11px;font-size:12.5px;cursor:default">${a}</span>`).join('')}</div>`:''}<div class="rx"><span class="m" style="width:100%">Как кожа отреагировала?</span>${[['ok','Хорошо','okk'],['red','Покраснение','bad'],['acne','Высыпания','bad']].map(([k,l,cl])=>`<button class="chip ${(c.reac||[]).slice(-1)[0]?.r===k?'on '+cl:''}" data-reac="${s}/${c.id}/${k}">${l}</button>`).join('')}</div></div><button class="rb fx" style="background:var(--bg)" data-delc="${s}/${c.id}" aria-label="Удалить">${ic('trash',18)}</button></div>`).join('');
+ if(s==='care'){const by={};L.forEach(c=>{by[c.id]=c});const nm=k=>{const n=(U.plan[k]||[]).map(i=>by[i]?.name).filter(Boolean);return n.length?n.join(', затем '):'умывание и крем'};
+  h+=`<h2>План на неделю</h2><p class="m" style="margin:-4px 0 12px">Составлен автоматически: активы не пересекаются в один вечер, SPF только утром.</p><div class="plan">`+DAYN.map((d,i)=>`<div class="d"><h3>${d}</h3><p><span class="bg1">Утро</span><span>${esc(nm(i+'-am'))}</span></p><p><span class="bg2">Вечер</span><span>${esc(nm(i+'-pm'))}</span></p></div>`).join('')+`</div>`+(U.notes.length?'<h2>Почему так</h2>'+U.notes.map(n=>`<div class="f"><i style="background:var(--ac)"></i><span style="font-size:14.5px">${n}</span></div>`).join(''):'')+`<button class="btn t" data-act="replan" style="margin-top:8px">${ic('refresh',19,2)}Обновить план</button>`}
+ return h}
+function reacWarn(r){const labs=r.findings.map(f=>f.label),out=[];[...U.cosm.care,...U.cosm.deco].filter(p=>p.bad&&p.fl).forEach(p=>{const c=p.fl.filter(l=>labs.includes(l));if(c.length)out.push(`«${p.name}»: ${c.join(', ')}`)});
+ return out.length?`<div class="note w" style="margin-top:20px"><div><b>Похоже на средства, после которых была реакция.</b><br>${out.map(esc).join('<br>')}</div></div>`:''}
+function checkV(s){const c=chk=(chk&&chk.sec===s)?chk:{sec:s,cat:CCAT[s][0],name:'',brand:'',text:'',rep:null,added:false,st:''};const r=c.rep,vc=v=>v==='подходит'?'var(--ok)':v==='с осторожностью'?'var(--warn)':v==='лучше пропустить'?'var(--bad)':'var(--mut)';
+ return back('Проверка состава')+`<label class="fl"><span>Что за средство</span><select id="c_cat">${CCAT[s].map(x=>`<option ${x==c.cat?'selected':''}>${x}</option>`).join('')}</select></label>${field('c_nm','Название',c.name,'text','Как на упаковке')}${field('c_br','Бренд',c.brand,'text','Необязательно')}<h2 style="margin-top:18px">Состав</h2><button class="btn t" data-act="scan">${ic('camera',20,1.8)}Сфотографировать состав</button><p class="m" id="c_st" style="margin:10px 4px 12px">${esc(c.st||'Или впиши состав вручную. После фото текст можно поправить.')}</p><textarea id="c_tx" rows="6" placeholder="Aqua, Glycerin, Niacinamide…" aria-label="Состав">${esc(c.text)}</textarea><button class="btn" style="margin-top:12px" data-act="analyze">Разобрать состав</button>`+
+ (r?reacWarn(r)+`<div class="sc" style="margin-top:20px"><div class="vd" style="color:${vc(r.verdict)}">${ic(r.verdict==='подходит'?'check':'dash',22,2.2)}${cap(r.verdict)}</div><p style="margin-top:8px;font-size:14.5px">${esc(r.summary)}</p>${r.total?`<p class="m" style="margin-top:6px">Прочитано компонентов: ${r.total}</p>`:''}</div><div style="margin-top:16px">${r.findings.map(f=>`<div class="f"><i style="background:${f.rating==='warn'?'var(--warn)':f.rating==='ok'?'var(--ok)':'var(--mut)'}"></i><div><h3>${esc(f.label)}</h3><div class="m">${esc(f.note)}</div></div></div>`).join('')}</div><p class="m" style="margin:4px 0 16px">Это справка по правилам, не медицинская рекомендация. При аллергии и проблемах с кожей обратись к врачу.</p>${r.total?`<button class="btn ac" data-act="addcos" ${c.added?'disabled':''}>${c.added?'Добавлено':'Добавить в мою косметику'}</button>`:''}`:'')}
+function fabricV(){const ms=Object.keys(CARE),c=CARE[fabric];return back('Уход за одеждой')+(U.items.length?`<p class="m" style="margin:0 4px 8px">Твои вещи</p><div class="chips">${U.items.map(i=>`<button class="chip" data-fab="${i.mat}">${esc(i.name)}</button>`).join('')}</div>`:'')+`<p class="m" style="margin:16px 4px 8px">Ткань</p><div class="chips">${ms.map(m=>`<button class="chip ${m==fabric?'on':''}" data-fab="${m}">${m}</button>`).join('')}</div><div class="sc" style="margin-top:16px"><h2 style="margin:0 0 14px">${cap(fabric)}</h2>${c.map((t,i)=>`<div class="f"><span class="m" style="flex:none;width:76px">${CL[i]}</span><span style="font-size:14.5px">${t}</span></div>`).join('')}</div>`+(U.items.filter(i=>i.mat===fabric).length?`<p class="m" style="margin-top:12px">В твоём гардеробе: ${U.items.filter(i=>i.mat===fabric).map(i=>esc(i.name)).join(', ')}</p>`:'')}
+
+/* ===== профиль ===== */
+function profileV(){const p=U.profile,u=wState,has=week.some(Boolean);
+ return back('Профиль')+`<div style="text-align:center;margin-bottom:6px"><button class="avatar" style="width:96px;height:96px;font-size:40px;margin:0 auto;position:relative" id="av" aria-label="Сменить фото">${p.avatar?`<img src="${p.avatar}" alt="">`:esc((p.name||'A')[0].toUpperCase())}</button><p class="m" style="margin-top:10px">${esc(acc.email)}</p><button class="link" onclick="$('#av').click()">Сменить фото</button></div>
+ <div class="row" style="align-items:flex-end"><div>${field('p_n','Имя',p.name)}</div><button class="btn o fx" style="margin-bottom:12px;width:auto" data-act="savename">Сохранить</button></div>
+ ${genderBlock()}<h2>Цветотип</h2><button class="btn t" style="margin-bottom:10px" data-go="selfie">${ic('face',20,1.8)}Определить по селфи</button>${seasonPicker()}${subPicker()}<h2>Тип кожи</h2>${skinPicker()}${hairBlock()}
+ <h2>Город и погода</h2><div class="sc"><div class="pr"><div class="vd" style="font-size:16px">${ic('pin',20)}${esc(p.city)}</div><span class="m">${has?'Прогноз загружен':'Нет прогноза'}</span></div>${wxErr()}<div class="row" style="margin-top:14px"><button class="btn o" data-go="city">Сменить город</button><button class="btn o" data-act="wref">${u.loading?'Загрузка…':'Обновить'}</button></div></div>
+ ${themeBlock()}${bodyBlock()}${aiBlock()}<h2>Данные</h2><div class="sc"><p>Вещей: ${U.items.length}. Уход: ${U.cosm.care.length}. Декоративная: ${U.cosm.deco.length}.</p><button class="btn o" style="margin-top:14px" data-act="demo">Заполнить примером для показа</button><button class="btn d" style="margin-top:8px" data-act="clear">Очистить гардероб и косметику</button></div>
+ <button class="btn" style="margin-top:20px" data-act="logout">${ic('out',20,2)}Выйти из профиля</button>`}
+let cityHits=[],cityMsg='';
+function cityV(){return back('Город')+`<div class="row"><input id="ct" placeholder="Найти город" aria-label="Город"><button class="send" data-act="citysearch" aria-label="Искать">${ic('search',22,2)}</button></div><p class="m" style="margin:10px 4px">${cityMsg}</p>${cityHits.length?'<h2 style="margin-top:12px">Результаты</h2>'+cityHits.map((h,i)=>`<button class="li" data-hit="${i}" style="padding:14px 16px"><div><h3>${esc(h.name)}</h3><div class="m">${esc(h.region)}</div></div></button>`).join(''):''}<h2>Быстрый выбор</h2>${CITIES.map(c=>`<button class="li" data-cityq="${c[0]}|${c[1]}|${c[2]}" style="padding:14px 16px"><div><h3>${c[0]}</h3></div>${U.profile.city==c[0]?`<span style="color:var(--ac)">${ic('check',22,2.4)}</span>`:''}</button>`).join('')}`}
+
+let genDay=todayIdx(),wardGroup='Все',stDay=todayIdx(),stOcc=OCC[0],addState=null,chk=null,fabric='хлопок';
+let stack=['home'],ignorePop=false;
+function plusSheet(){const d=sheet(`<h2 style="margin:6px 0 14px">Создать</h2>
+<button class="li sc hl" data-q="styl"><div class="ib" style="background:rgba(255,255,255,.55);color:var(--ac)">${ic('chat',24)}</div><div><h3>ИИ-стилист</h3><p class="m">Спроси, что надеть</p></div></button>
+<button class="li sc" data-q="gen"><div class="ib">${ic('spark',24)}</div><div><h3>Образы на неделю</h3><p class="m">Подбор по погоде и цветотипу</p></div></button>
+<button class="li sc" data-q="build"><div class="ib b2">${ic('hanger',24)}</div><div><h3>Собери сам</h3><p class="m">Холст: перетаскивай вещи</p></div></button>
+<button class="li sc" data-q="add"><div class="ib b3">${ic('camera',24)}</div><div><h3>Добавить вещь</h3><p class="m">Фото, фон уберу сама</p></div></button>`);
+ d.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{d.remove();go(b.dataset.q)})}
+function route(){return stack[stack.length-1]}
+function go(r){const tab=TABS.some(t=>t[0]===r);if(tab)stack=[r];else stack.push(r);try{history.pushState({},'')}catch(e){}$('#view').scrollTop=0;render()}
+function goBack(){if(stack.length>1){stack.pop();ignorePop=true;setTimeout(()=>ignorePop=false,400);try{history.back()}catch(e){}render()}}
+function resetNav(){stack=['home']}
+async function delItem(id){const it=U.items.find(i=>i.id==id);if(it&&await confirmD('Удалить вещь?',`«${it.name}» исчезнет из гардероба и из образов.`)){U.items=U.items.filter(i=>i.id!=id);save();render();toast('Удалено')}}
+function parseDay(t){t=t.toLowerCase();if(t.includes('послезавтра'))return(todayIdx()+2)%7;if(t.includes('завтра'))return(todayIdx()+1)%7;const st=['понедельн','вторник','сред','четверг','пятниц','суббот','воскресен'],i=st.findIndex(x=>t.includes(x));return i>=0?i:todayIdx()}
+function parseOcc(t){t=t.toLowerCase();if(/экзамен|учеб|учёб|пар[ауы]|универ/.test(t))return'Учёба';if(t.includes('свидан'))return'Свидание';if(/офис|работ|собесед/.test(t))return'Офис';if(/вечер|ресторан|праздник/.test(t))return'Вечер';if(/прогул|гулять|кафе/.test(t))return'Прогулка';return null}
+function matchItem(t,l){t=t.toLowerCase();let best=null,bl=0;l.forEach(i=>i.name.toLowerCase().split(' ').forEach(w=>{if(w.length<4)return;const st=w.slice(0,-1);if(t.includes(st)&&st.length>bl){bl=st.length;best=i}}));return best}
+function say(t){msgs.push({me:true,text:esc(t)})}
+function wxAnswer(t){const d=parseDay(t),w=W(d),nm=/сегодня|завтра|послезавтра/.test(t.toLowerCase())?(t.toLowerCase().includes('послезавтра')?'послезавтра':t.toLowerCase().includes('завтра')?'завтра':'сегодня'):DAYN[d].toLowerCase();
+ if(!w.known)return{text:'Погода сейчас не загружена. Проверь интернет и нажми «Обновить» в профиле, потом спроси ещё раз.'};
+ const adv=w.rain?'Возьми зонт, а замшу и нубук лучше оставить дома.':w.t<=8?'Холодно, нужна тёплая одежда и шарф.':w.t<=14?'Прохладно, пригодится шарф или лёгкая куртка.':w.t>=25?'Жарко, выбирай лёгкие ткани без шерсти.':'Погода комфортная.';
+ return{text:`${cap(nm)} в городе ${U.profile.city}: ${w.desc.toLowerCase()}, около ${w.t}°, днём до ${w.tmax}°, ночью ${w.tmin}°. УФ ${w.uv}${w.uv>=5?', не забудь SPF':''}. ${adv}`}}
+function route2(t){const l=t.toLowerCase().trim();
+ if(/^(привет|здравствуй|здорово|добрый|добрая|хай|hello|hi|салам)/.test(l))return{text:'Привет! Я стилист Aura. Могу подобрать образ под погоду и повод, рассказать про погоду, найти вещи, которые ни с чем не сочетаются. С чего начнём?'};
+ if(/спасибо|благодар|спс/.test(l))return{text:'Пожалуйста! Если нужен ещё образ, скажи повод и день.'};
+ if(/^(пока|до свидан|увидимся|бывай)/.test(l))return{text:'Пока! Хорошего дня и удачных образов.'};
+ if(/как (у тебя )?дела|как ты\b/.test(l))return{text:'Всё хорошо, готова подбирать образы. Что наденем?'};
+ if(/что (ты )?умеешь|чем (ты )?(можешь )?помо|помощь|помоги/.test(l))return{text:'Я подбираю образы из твоего гардероба под погоду, повод и цветотип, собираю образ вокруг любой вещи, показываю, что не сочетается и чего не хватает, и рассказываю про погоду.'};
+ if(/погод|дожд|холодно ли|тепло ли|зонт/.test(l))return wxAnswer(t);
+if(l.includes('не сочета'))return{text:mismatch(U.items,U.profile.season)};if(/не хватает|купить|докуп/.test(l))return{text:gaps(U.items,U.profile.season)};const o=parseOcc(t),m=matchItem(t,U.items);if(o||m)return lookMsg(parseDay(t),o,m,m?`Собираю образ вокруг «${m.name}».`:null);
+ return{text:'Я могу подобрать образ под повод (учёба, свидание, офис, вечер, прогулка), собрать образ вокруг любой вещи, найти вещи, которые ни с чем не сочетаются, и подсказать, чего не хватает. Выбери вопрос ниже или напиши своими словами.\nНа другие вопросы, например про знаменитостей или факты, я без ИИ отвечать не умею. Подключи ключ Gemini в профиле, и я смогу поддержать любой разговор.'}}
+/* ===== события ===== */
+function bind(v){
+ v.querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-del],[data-delc]'))return;if(e.dataset.go==='add')addState=null;go(e.dataset.go)});
+ v.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>go(e.dataset.tab));
+ v.querySelectorAll('[data-season]').forEach(e=>e.onclick=()=>{U.profile.season=+e.dataset.season;U.profile.sub=null;seed=0;save();render()});
+ v.querySelectorAll('[data-skin]').forEach(e=>e.onclick=()=>{U.profile.skin=e.dataset.skin;replan();save();render()});
+ v.querySelectorAll('[data-day]').forEach(e=>e.onclick=()=>{if(route()==='gen')genDay=+e.dataset.day;else stDay=+e.dataset.day;render()});
+ v.querySelectorAll('[data-rdy]').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-wash]'))return;ready[e.dataset.rdy]=!ready[e.dataset.rdy];render()});
+ v.querySelectorAll('[data-wash]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();const it=U.items.find(i=>i.id==e.dataset.wash);if(it){it.dirty=true;delete ready[it.id];save();seed++;render();toast('«'+it.name+'» в стирке, заменила другой вещью')}});
+ v.querySelectorAll('[data-reac]').forEach(e=>e.onclick=()=>{const[sc,id,k]=e.dataset.reac.split('/'),c=U.cosm[sc].find(x=>x.id==id);if(!c)return;c.reac=[...(c.reac||[]),{r:k,t:Date.now()}];c.bad=k!=='ok';save();render();toast(c.bad?'Запомнила: буду предупреждать о похожем составе':'Отметила: переносится хорошо')});
+ v.querySelectorAll('[data-evdel]').forEach(e=>e.onclick=()=>{U.events=U.events.filter(x=>x.id!=e.dataset.evdel);save();render()});
+ v.querySelectorAll('[data-evlook]').forEach(e=>e.onclick=()=>{const ev=U.events.find(x=>x.id==e.dataset.evlook);if(!ev)return;const dd=evDiff(ev.date),d=evDay(ev.date),o=parseOcc(ev.title);go('styl');say('Образ: '+ev.title);think(()=>lookMsgAI(d,o,null,dd>6?'Прогноз погоды на эту дату пока недоступен, ориентируюсь на обычный день недели.':null))});
+ v.querySelectorAll('[data-gday]').forEach(e=>e.onclick=()=>{genDay=+e.dataset.gday;go('gen')});
+ v.querySelectorAll('[data-group]').forEach(e=>e.onclick=()=>{wardGroup=e.dataset.group;render()});
+ v.querySelectorAll('[data-occ]').forEach(e=>e.onclick=()=>{stOcc=e.dataset.occ;render()});
+ v.querySelectorAll('[data-item]').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-del]'))return;itemSheet(e.dataset.item)});
+ v.querySelectorAll('[data-del]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();delItem(e.dataset.del)});
+ v.querySelectorAll('[data-delc]').forEach(e=>e.onclick=async()=>{const[s,id]=e.dataset.delc.split('/'),c=U.cosm[s].find(x=>x.id==id);if(await confirmD('Удалить средство?',`«${c.name}» исчезнет из списка${s==='care'?', план ухода пересоберётся':''}.`)){U.cosm[s]=U.cosm[s].filter(x=>x.id!=id);if(s==='care')replan();save();render()}});
+ v.querySelectorAll('[data-fab]').forEach(e=>e.onclick=()=>{if(CARE[e.dataset.fab])fabric=e.dataset.fab;render()});
+ v.querySelectorAll('[data-mat]').forEach(e=>e.onclick=()=>{keepAdd();addState.mat=e.dataset.mat;render()});
+ v.querySelectorAll('[data-col]').forEach(e=>e.onclick=()=>{keepAdd();addState.col=e.dataset.col;render()});
+ v.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>ask(+e.dataset.q));
+ v.querySelectorAll('[data-cityq]').forEach(e=>e.onclick=()=>{const[n,la,lo]=e.dataset.cityq.split('|');setCity(n,+la,+lo)});
+ v.querySelectorAll('[data-hit]').forEach(e=>e.onclick=()=>{const h=cityHits[+e.dataset.hit];setCity(h.name,h.lat,h.lon)});
+ const ph=v.querySelector('#ph');if(ph)ph.onclick=()=>pickFile(async f=>{keepAdd();addState.busy=true;render();try{const r=await autoCut(f),w=r.work;cut={orig:r.orig,work:w,init:w.getContext('2d').getImageData(0,0,w.width,w.height),hist:[],tool:'lasso',size:26,pts:[]};addState.img=exportCut(w);addState.removed=r.removed}catch(e){toast('Не удалось открыть это фото')}addState.busy=false;render()});
+ const av=v.querySelector('#av');if(av)av.onclick=()=>pickFile(async f=>{U.profile.avatar=(await prepPhoto(f,300,false)).url;save();render()});
+ const si=v.querySelector('#st_in');if(si)si.onkeydown=e=>{if(e.key==='Enter')act('send')};
+ v.querySelectorAll('[data-act]').forEach(e=>e.onclick=()=>act(e.dataset.act));bind3(v);
+}
+function keepAdd(){if(!addState)return;const k=$('#a_k'),n=$('#a_nm');if(k)addState.kind=k.value;if(n)addState.name=n.value}
+function setCity(n,la,lo){Object.assign(U.profile,{city:n,lat:la,lon:lo});week=Array(7).fill(null);save();goBack();loadWeather()}
+function think(make){msgs.push({text:'Стилист анализирует гардероб, погоду и цвета…'});const i=msgs.length-1;render();Promise.all([Promise.resolve().then(make),new Promise(r=>setTimeout(r,450))]).then(([m])=>{msgs[i]=m;render()}).catch(e=>{msgs[i]={text:'Не получилось: '+e.message};render()})}
+function ask(i){const t=['Что надеть на экзамен?','Образ на свидание','Собери образ вокруг серой юбки','Что не сочетается ни с чем?','Чего не хватает в гардеробе?'][i];say(t);
+ if(i==0)think(()=>lookMsgAI(todayIdx(),'Учёба'));if(i==1)think(()=>lookMsgAI(todayIdx(),'Свидание'));
+ if(i==2){const s=U.items.find(x=>x.kind==='skirt');think(()=>s?lookMsgAI(todayIdx(),null,s,`Собираю образ вокруг «${s.name}».`):{text:'В гардеробе нет юбок.'})}
+ if(i==3)think(()=>({text:mismatch(U.items,U.profile.season)}));if(i==4)think(()=>({text:gaps(U.items,U.profile.season)}))}
+async function act(a){
+ if(await act3(a))return;
+ if(a==='back')goBack();
+ else if(a==='onb'){U.onb=false;save();resetNav();render()}
+ else if(a==='wref')loadWeather();
+ else if(a==='reroll'){seed++;render()}else if(a==='today'){genDay=todayIdx();render()}
+
+ else if(a==='saveitem'){keepAdd();const s=addState;U.items.push({id:U.nid++,kind:s.kind,sub:s.sub,mat:ACCK.includes(s.kind)?'':s.mat,col:s.col,season:s.season,style:s.style,hard:s.hard||'',neck:s.neck||'',added:Date.now(),name:s.name.trim()||`${s.sub} · ${s.col}`,image:s.img});save();addState=null;goBack();toast('Добавлено в гардероб')}
+ else if(a==='gen'){say(`Образ: ${DAYS[stDay]}, ${stOcc.toLowerCase()}`);think(()=>lookMsgAI(stDay,stOcc===OCC[0]?null:stOcc))}
+ else if(a==='again'&&lastReq){seed++;say('Другой вариант');think(()=>lookMsgAI(lastReq.d,lastReq.o,lastReq.must))}
+ else if(a==='send'){const i=$('#st_in'),t=i.value.trim();if(!t)return;say(t);think(()=>hasAI()?aiChat(t).catch(e=>{const m=route2(t);m.text='ИИ не ответил: '+e.message+'. Отвечаю по правилам.\n'+(m.text||'');return m}):route2(t))}
+ else if(a==='scan'){const c=chk;c.cat=$('#c_cat').value;c.name=$('#c_nm').value;c.brand=$('#c_br').value;c.text=$('#c_tx').value;pickFile(async f=>{const setSt=t=>{c.st=t;const e=$('#c_st');if(e)e.textContent=t};try{const t=await ocrFile(f,setSt);c.text=t.trim();c.st=c.text?'Текст прочитан. Проверь его и поправь ошибки, если они есть, потом жми «Разобрать состав».':'Ничего не прочиталось. Переснимай ближе при хорошем свете или впиши вручную.'}catch(e){c.st='Не получилось прочитать: '+e.message+'. Впиши состав вручную.'}render()})}
+ else if(a==='analyze'){const c=chk;c.cat=$('#c_cat').value;c.name=$('#c_nm').value;c.brand=$('#c_br').value;c.text=$('#c_tx').value;c.rep=analyze(c.text,U.profile.skin,c.cat);c.added=false;render()}
+ else if(a==='addcos'){const c=chk,r=c.rep;U.cosm[c.sec].push({id:U.nid++,name:c.name.trim()||c.cat,brand:c.brand.trim(),category:c.cat,acts:r.tags,note:r.verdict,fl:r.findings.map(f=>f.label)});if(c.sec==='care'){replan();compatToast(c.name)}c.added=true;save();toast('Добавлено в мою косметику');render()}
+ else if(a==='savekey'){const k=$('#p_g').value.trim();if(k)ls.set('aura_gkey',k);else ls.del('aura_gkey');toast(k?'Ключ сохранён, ИИ включён':'Ключ удалён, ИИ выключен');render()}
+ else if(a==='aigen'){toast('ИИ подбирает образ…');try{aiGen[genDay+'|'+U.profile.season+'|'+seed+'|'+U.items.length]=await aiLook(genDay,null)}catch(e){toast('ИИ не ответил: '+e.message)}render()}
+ else if(a==='wore'){const t=Date.now();let n=0;lookAll(buildLook(avail(),W(todayIdx()),seed,U.profile.season).look).forEach(i=>{i.wear=(i.wear||0)+1;i.last=t;n++});save();toast('Отмечено в гардеробе: '+n+' вещей')}
+ else if(a==='forgot'){const f=forgotList()[0];if(f){go('styl');say('Образ из забытых вещей');think(()=>lookMsgAI(todayIdx(),null,f,'Эта вещь реже всего в деле: «'+f.name+'».'))}}
+ else if(a==='evadd'){const t=$('#e_t').value.trim(),d=$('#e_d').value;if(!t||!d)return toast('Впиши название и дату');U.events.push({id:U.nid++,title:t,date:d,with:($('#e_w').value||'').trim()});save();render();toast('Событие добавлено')}
+ else if(a==='evics')pickFile(async f=>{try{const tx=await f.text(),out=[];tx.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1).forEach(b=>{const su=(b.match(/SUMMARY[^:\n]*:([^\r\n]+)/)||[])[1],ds=(b.match(/DTSTART[^:\n]*:(\d{4})(\d{2})(\d{2})/)||[]);if(su&&ds[1]){const date=`${ds[1]}-${ds[2]}-${ds[3]}`;if(evDiff(date)>=0&&evDiff(date)<=60)out.push({id:U.nid++,title:su.trim(),date})}});U.events.push(...out);save();render();toast(out.length?'Добавлено событий: '+out.length:'Событий на ближайшие 60 дней не нашла')}catch(e){toast('Не удалось прочитать файл')}},'.ics,text/calendar')
+ else if(a==='selfiepick')pickFile(async f=>{selfie={busy:true};render();try{selfie=hasAI()?await selfieAI(f).catch(async e=>{if(/лицо/.test(e.message))throw e;return selfieLocal(f)}):await selfieLocal(f)}catch(e){selfie={err:e.message}}render()},'image/*')
+ else if(a==='selfieapply'){if(selfie&&selfie.idx!=null){U.profile.season=selfie.idx;U.profile.sub=null;seed=0;save();toast('Цветотип: '+SEAS[selfie.idx].n);selfie=null;goBack()}}
+ else if(a==='cutundo'){cut&&cut.undo&&cut.undo()}
+ else if(a==='cutreset'){cut&&cut.reset&&cut.reset()}
+ else if(a==='cutdone'){if(cut){addState.img=exportCut(cut.work);addState.removed=true;cut.drawing=false;goBack()}}
+ else if(a==='replan'){replan();save();toast('План обновлён');render()}
+ else if(a==='savename'){const n=$('#p_n').value.trim();if(n.length<2)return toast('Имя слишком короткое');U.profile.name=n;save();toast('Имя сохранено')}
+ else if(a==='citysearch'){const q=$('#ct').value.trim();if(!q)return;cityMsg='Ищу…';cityHits=[];render();try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=ru`),j=await r.json();cityHits=(j.results||[]).map(x=>({name:x.name,region:[x.admin1,x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude}));cityMsg=cityHits.length?'':'Ничего не найдено. Попробуй другое название.'}catch(e){cityMsg='Поиск не сработал. Проверь интернет.'}render()}
+ else if(a==='demo'){const D=[['top','Бордовый свитер','шерсть','бордо'],['skirt','Серая юбка макси','шерсть','серый'],['scarf','Серый шарф','шерсть','серый'],['bag','Бордовая сумка','кожа','бордо'],['boots','Бордовые ботильоны','кожа','бордо'],['top','Белая блуза','шёлк','белый'],['top','Бежевый свитер','кашемир','беж'],['top','Белая футболка','хлопок','белый'],['pants','Джинсы','деним','синий'],['pants','Чёрные брюки','шерсть','чёрный'],['shoes','Замшевые лоферы','замша','коричневый'],['boots','Чёрные ботинки','кожа','чёрный'],['shoes','Белые кроссовки','синтетика','белый'],['bag','Бежевая сумка','кожа','беж'],['glasses','Солнечные очки','пластик','чёрный'],['jewelry','Золотая цепочка','металл','золотой'],['hat','Чёрный берет','шерсть','чёрный']];
+  D.forEach(d=>U.items.push({id:U.nid++,kind:d[0],name:d[1],mat:d[2],col:d[3],image:null}));[['Cica гель-крем','Крем',['Cica','Hyaluronic']],['BHA тоник 2%','Тоник',['BHA']],['Ниацинамид 10%','Сыворотка',['Niacinamide']],['Витамин C сыворотка','Сыворотка',['Vitamin C']],['Ретинол 0.3%','Сыворотка',['Retinol']],['SPF 50 флюид','SPF',['SPF']]].forEach(c=>U.cosm.care.push({id:U.nid++,name:c[0],brand:'',category:c[1],acts:c[2],note:''}));v3init();demoFill();replan();save();toast('Пример добавлен: смотри гардероб и косметику');render()}
+ else if(a==='clear'){if(await confirmD('Очистить гардероб и косметику?','Все вещи, фото и средства будут удалены. Профиль останется.')){U.items=[];U.cosm={care:[],deco:[]};U.plan={};U.notes=[];save();toast('Всё очищено');render()}}
+ else if(a==='logout'){if(await confirmD('Выйти из профиля?','Данные останутся в браузере, при входе всё вернётся.','Выйти'))logout()}
+}
+window.addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}if(stack.length>1){stack.pop();render()}});
+/* ===== v3: поправки (профиль, категории, стилист) ===== */
+Object.assign(KINDS,{outer:'Второй слой',dress:'Комплект',belt:'Ремень'});
+Object.assign(GROUP,{outer:'Второй слой',dress:'Комплекты',belt:'Аксессуары'});
+Object.assign(SH,{
+ outer:'<path fill="{c}" d="M28 10L42 6L50 20L58 6L72 10L96 52L84 60L74 44V94H54V28H46V94H26V44L16 60L4 52Z"/>',
+ dress:'<path fill="{c}" d="M36 4H46L50 16L54 4H64L68 36L90 96H10L32 36Z"/>',
+ belt:'<rect x="4" y="40" width="92" height="16" rx="4" fill="{c}"/><rect x="40" y="36" width="20" height="24" rx="4" fill="none" stroke="{c}" stroke-width="5"/>'});
+COL['серебряный']='#C3C6CF';NEU.push('серебряный');
+const isM=()=>!!(U&&U.profile&&U.profile.gender==='m');
+const CATS=[
+ {g:'Верх',subs:[['футболка','top'],['рубашка','top'],['блуза','top'],['лонгслив','top'],['свитер','top'],['худи','top']]},
+ {g:'Второй слой',subs:[['пиджак','outer'],['жакет','outer'],['кардиган','outer'],['жилет','outer']]},
+ {g:'Низ',subs:[['брюки','pants'],['джинсы','pants'],['спортивные брюки','pants'],['юбка мини','skirt'],['юбка миди','skirt'],['юбка макси','skirt']]},
+ {g:'Комплекты',subs:[['платье','dress'],['комбинезон','dress'],['костюм-двойка','dress']]},
+ {g:'Обувь',subs:[['кроссовки/кеды','shoes'],['туфли/каблуки','shoes'],['лоферы/балетки','shoes'],['ботинки/сапоги','boots']]},
+ {g:'Сумки',subs:[['сумка','bag'],['рюкзак','bag'],['клатч','bag']]},
+ {g:'Аксессуары',subs:[['ремень','belt'],['украшение','jewelry'],['платок/шарф','scarf'],['головной убор','hat'],['очки','glasses']]}];
+const CLOTH=['top','outer','skirt','pants','dress'],FOOT=['boots','shoes','bag'],ACCK=['belt','jewelry','scarf','hat','glasses'];
+const SEASONS_I=['всесезон','лето','демисезон','зима'],STYLES=['классика','оверсайз','кэжуал','спорт','вечерний'],TEXS=['кожа','замша','нубук','лак','текстиль','синтетика'],CLM=['хлопок','лён','шерсть','кашемир','шёлк','деним','кожа','синтетика'],HARD=['золото','серебро','без металла'],NECK=['круглый','V-образный','высокий воротник','открытые плечи'];
+const maleHide=s=>['юбка мини','юбка миди','юбка макси','платье'].includes(s);
+function defSub(i){const n=(i.name||'').toLowerCase();
+ if(i.kind==='top')return/свитер|джемпер/.test(n)?'свитер':/худи/.test(n)?'худи':/блуз/.test(n)?'блуза':/рубаш/.test(n)?'рубашка':/лонг/.test(n)?'лонгслив':'футболка';
+ if(i.kind==='skirt')return/мини/.test(n)?'юбка мини':/макси/.test(n)?'юбка макси':'юбка миди';
+ if(i.kind==='pants')return/джинс/.test(n)?'джинсы':/спорт/.test(n)?'спортивные брюки':'брюки';
+ if(i.kind==='shoes')return/туфл|каблук|лодоч/.test(n)?'туфли/каблуки':/лофер|балетк/.test(n)?'лоферы/балетки':'кроссовки/кеды';
+ return({boots:'ботинки/сапоги',bag:'сумка',scarf:'платок/шарф',hat:'головной убор',glasses:'очки',jewelry:'украшение',outer:'кардиган',dress:'платье',belt:'ремень'})[i.kind]||''}
+const subline=i=>[i.sub,i.mat,i.col].filter(Boolean).join(', ');
+const itemMeta=i=>[i.sub||KINDS[i.kind],i.mat,i.col,i.season&&i.season!=='всесезон'?i.season:'',i.style,i.hard].filter(Boolean).join(', ');
+const chipsRow=(t,L,v,k)=>`<h2 style="margin-top:12px">${t}</h2><div class="chips w">${L.map(x=>`<button class="chip ${x==v?'on':''}" data-${k}="${x}">${x}</button>`).join('')}</div>`;
+function addForm(a){
+ const subs=(CATS.find(c=>c.g===a.group)||CATS[0]).subs.filter(s=>!(isM()&&maleHide(s[0])));
+ let h=`<h2>Категория</h2><div class="chips w">${CATS.map(c=>`<button class="chip ${c.g===a.group?'on':''}" data-ag="${c.g}">${c.g}</button>`).join('')}</div><h2>Что именно</h2><div class="chips w">${subs.map(s=>`<button class="chip ${s[0]===a.sub?'on':''}" data-as="${s[0]}">${s[0]}</button>`).join('')}</div>`;
+ if(a.kind==='dress')h+='<div class="note" style="margin-top:10px"><div>Комплект считается целым образом: к нему подбираются только второй слой, обувь и аксессуары, без отдельного верха и низа.</div></div>';
+ h+=`<div style="height:10px"></div>${field('a_nm','Название, если хочешь',a.name)}`;
+ if(CLOTH.includes(a.kind))h+=chipsRow('Ткань / материал',CLM,a.mat,'amat')+chipsRow('Сезон',SEASONS_I,a.season,'aseason')+chipsRow('Фасон и стиль',STYLES,a.style,'astyle')+((a.kind==='top'||a.kind==='dress')?chipsRow('Вырез / горловина',NECK,a.neck,'aneck'):'');
+ else if(FOOT.includes(a.kind))h+=chipsRow('Фактура',TEXS,a.mat,'amat')+chipsRow('Стиль',STYLES,a.style,'astyle');
+ else h+=chipsRow('Оттенок фурнитуры',HARD,a.hard,'ahard')+chipsRow('Стиль',STYLES,a.style,'astyle');
+ return h}
+function bind3(v){
+ v.querySelectorAll('[data-ag]').forEach(e=>e.onclick=()=>{keepAdd();const c=CATS.find(x=>x.g===e.dataset.ag),s=c.subs.find(x=>!(isM()&&maleHide(x[0])));addState.group=c.g;addState.sub=s[0];addState.kind=s[1];addState.mat=CLOTH.includes(s[1])?'хлопок':FOOT.includes(s[1])?'кожа':'';addState.neck='';render()});
+ v.querySelectorAll('[data-as]').forEach(e=>e.onclick=()=>{keepAdd();const c=CATS.find(x=>x.g===addState.group),s=c.subs.find(x=>x[0]===e.dataset.as);addState.sub=s[0];addState.kind=s[1];if(!CLOTH.includes(s[1])&&!FOOT.includes(s[1]))addState.mat='';else if(!addState.mat)addState.mat=CLOTH.includes(s[1])?'хлопок':'кожа';render()});
+ [['amat','mat'],['aseason','season'],['astyle','style'],['ahard','hard'],['aneck','neck']].forEach(([a,k])=>v.querySelectorAll('[data-'+a+']').forEach(e=>e.onclick=()=>{keepAdd();addState[k]=addState[k]===e.dataset[a]&&(k==='neck'||k==='hard')?'':e.dataset[a];render()}));
+ v.querySelectorAll('[data-gen]').forEach(e=>e.onclick=()=>{U.profile.gender=e.dataset.gen;seed=0;wardGroup='Все';save();render();toast(e.dataset.gen==='m'?'Мужской профиль: юбки и платья скрыты':'Женский профиль')});
+ v.querySelectorAll('[data-sub]').forEach(e=>e.onclick=()=>{U.profile.sub=+e.dataset.sub;seed=0;save();render()});
+ v.querySelectorAll('[data-hl]').forEach(e=>e.onclick=()=>{U.profile.hair.len=e.dataset.hl;save();render()});
+ v.querySelectorAll('[data-hs]').forEach(e=>e.onclick=()=>{U.profile.hair.str=e.dataset.hs;save();render()});
+ v.querySelectorAll('[data-theme]').forEach(e=>e.onclick=()=>{ls.set('aura_theme',e.dataset.theme);render()});
+ v.querySelectorAll('[data-prov]').forEach(e=>e.onclick=()=>{ls.set('aura_prov',e.dataset.prov);render()});
+ v.querySelectorAll('[data-bb]').forEach(e=>e.onclick=()=>{U.profile.body.b=e.dataset.bb;save();render()});
+ bind4(v)}
+
+/* --- тема --- */
+const themePref=()=>ls.get('aura_theme')||'auto';
+function applyTheme(){const t=themePref(),dark=t==='dark'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';return dark}
+const themeBlock=()=>`<h2>Тема оформления</h2><div class="chips w">${[['auto','Как в телефоне'],['light','Светлая'],['dark','Тёмная']].map(([k,l])=>`<button class="chip ${themePref()===k?'on':''}" data-theme="${k}">${l}</button>`).join('')}</div>`;
+
+/* --- цветотип: 12 подтипов --- */
+const SUBT=[
+ {n:'Светлая весна',p:['персиковый','молочный','мятный','голубой','пудровый','беж'],a:['чёрный','бордо','синий','серый']},
+ {n:'Тёплая весна',p:['коралловый','горчичный','персиковый','оливковый','терракотовый','золотой'],a:['чёрный','серый','фуксия','лавандовый']},
+ {n:'Яркая весна',p:['коралловый','красный','изумрудный','мятный','голубой','горчичный'],a:['серый','беж','коричневый','бордо']},
+ {n:'Светлое лето',p:['пудровый','лавандовый','голубой','мятный','розовый','молочный'],a:['чёрный','терракотовый','горчичный','оливковый']},
+ {n:'Холодное лето',p:['синий','лавандовый','розовый','серый','голубой','фуксия'],a:['терракотовый','горчичный','коралловый','оливковый']},
+ {n:'Мягкое лето',p:['пудровый','серый','лавандовый','мятный','голубой','беж'],a:['красный','коралловый','чёрный','фуксия']},
+ {n:'Мягкая осень',p:['беж','оливковый','терракотовый','персиковый','молочный','коричневый'],a:['фуксия','голубой','чёрный','лавандовый']},
+ {n:'Тёплая осень',p:['горчичный','терракотовый','оливковый','коричневый','золотой','коралловый'],a:['серый','голубой','лавандовый','фуксия']},
+ {n:'Глубокая осень',p:['бордо','коричневый','изумрудный','оливковый','терракотовый','чёрный'],a:['пудровый','лавандовый','мятный','розовый']},
+ {n:'Холодная зима',p:['синий','фуксия','серый','белый','голубой','изумрудный'],a:['беж','горчичный','терракотовый','коричневый']},
+ {n:'Яркая зима',p:['красный','фуксия','изумрудный','белый','чёрный','синий'],a:['беж','горчичный','терракотовый','оливковый']},
+ {n:'Глубокая зима',p:['чёрный','бордо','изумрудный','синий','белый','красный'],a:['пудровый','беж','мятный','персиковый']}];
+const curSub=s=>{const p=U&&U.profile;return p&&p.sub!=null&&p.season===s?SUBT[s*3+p.sub]||null:null};
+const pal=s=>{const sb=curSub(s);return sb?{p:[...new Set([...sb.p,...SEAS[s].p.filter(c=>!sb.a.includes(c))])],a:[...new Set([...sb.a,...SEAS[s].a.filter(c=>!sb.p.includes(c))])]}:SEAS[s]};
+const seaName=s=>{const sb=curSub(s);return sb?sb.n:SEAS[s].n};
+const subPicker=()=>{const s=U.profile.season,cur=U.profile.sub;return`<h3 style="margin:16px 4px 8px">Подтип ${SEAS[s].n.toLowerCase()}</h3><p class="m" style="margin:0 4px 10px">Уточняет палитру: оттенки и цвета, которых лучше избегать.</p>`+SUBT.slice(s*3,s*3+3).map((t,j)=>`<button class="sea ${cur===j?'on':''}" data-sub="${j}"><div class="sw">${t.p.slice(0,5).map(c=>`<i style="background:${COL[c]};width:14px"></i>`).join('')}</div><div style="flex:1"><h3>${t.n}</h3><div class="m">Избегать: ${t.a.join(', ')}</div></div>${cur===j?`<span style="color:var(--ac)">${ic('check',22,2.4)}</span>`:''}</button>`).join('')};
+const genderBlock=()=>`<h2>Пол</h2><div class="chips w">${[['f','Женский'],['m','Мужской']].map(([k,l])=>`<button class="chip ${U.profile.gender===k?'on':''}" data-gen="${k}">${l}</button>`).join('')}</div><p class="m" style="margin-top:8px">От выбора зависят категории одежды, подбор образов и советы ИИ.</p>`;
+const hairBlock=()=>U.profile.gender==='m'?'':`<h2>Волосы</h2><p class="m" style="margin:0 4px 8px">Нужны, чтобы подсказывать причёску под образ.</p><div class="chips w">${['короткие','каре','средние','длинные'].map(x=>`<button class="chip ${U.profile.hair.len===x?'on':''}" data-hl="${x}">${x}</button>`).join('')}</div><div style="height:8px"></div><div class="chips w">${['прямые','волнистые','кудрявые'].map(x=>`<button class="chip ${U.profile.hair.str===x?'on':''}" data-hs="${x}">${x}</button>`).join('')}</div>`;
+const bodyBlock=()=>`<h2>Параметры для манекена</h2><div class="sc"><div class="row" style="align-items:flex-end"><div>${field('p_h','Рост, см',U.profile.body.h,'number')}</div><button class="btn o fx" style="margin-bottom:12px;width:auto" data-act="saveh">Сохранить</button></div><div class="chips w">${['худая','средняя','пышная'].map(x=>`<button class="chip ${U.profile.body.b===x?'on':''}" data-bb="${x}">${x}</button>`).join('')}</div></div>`;
+const aiProfile=()=>{const p=U.profile,sb=curSub(p.season);return`Пол: ${p.gender==='m'?'мужской (юбки, платья и украшения-женские не предлагай)':'женский'}.${sb?` Подтип цветотипа: ${sb.n}.`:''}${p.gender==='m'?'':` Волосы: ${p.hair.len}, ${p.hair.str}.`}`};
+
+/* --- пароль --- */
+const BAD_PW=['12345678','123456789','1234567890','password','qwerty123','qwertyui','11111111','00000000','abcdefgh','abc12345','password1','iloveyou','admin123','qazwsxedc','йцукенгш','87654321'];
+function pwWeak(p,loc){const l=p.toLowerCase();if(BAD_PW.some(b=>l.includes(b)))return true;if(/^(.)\1+$/.test(p))return true;if(loc.length>=3&&l.includes(loc))return true;return /(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|qwer|wert|asdf|zxcv|йцук)/.test(l)}
+function pwRules(p,email){const loc=(email||'').split('@')[0].toLowerCase();return[['Минимум 8 символов (лучше 12)',p.length>=8],['Заглавная буква',/[A-ZА-ЯЁ]/.test(p)],['Строчная буква',/[a-zа-яё]/.test(p)],['Цифра',/\d/.test(p)],['Спецсимвол (!@#$%…)',/[^A-Za-zА-Яа-яЁё0-9]/.test(p)],['Не простая комбинация (12345678, qwerty, имя из почты)',p.length>0&&!pwWeak(p,loc)]]}
+function pwCheck(p,email){const r=pwRules(p,email).filter(x=>!x[1]);return r.length?'Пароль слабый. Нужно: '+r.map(x=>x[0].toLowerCase()).join('; ')+'.':''}
+let regGender=null;
+function authExtra(reg){if(!reg)return;const p=$('#a_p'),m=$('#pwm');const draw=()=>{const r=pwRules(p.value,$('#a_e').value),ok=r.filter(x=>x[1]).length,n=r.length,pct=Math.round(ok/n*100),lab=ok<=2?'слабый':ok<n?'средний':(p.value.length>=12?'очень надёжный':'надёжный'),col=ok<=2?'#B3322F':ok<n?'#C9A227':'#2F7A4F';m.innerHTML=`<div class="pwb"><i style="width:${pct}%;background:${col}"></i></div><div class="m" style="margin:4px 4px 6px">Надёжность: ${lab}</div>`+r.map(x=>`<div class="pwr ${x[1]?'ok':''}">${x[1]?'✓':'○'} ${x[0]}</div>`).join('')};p.oninput=draw;$('#a_e').oninput=draw;draw();
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{regGender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))})}
+const genderReg=()=>`<div class="fl"><span>Пол</span><div class="row"><button type="button" class="chip gd ${regGender==='f'?'on':''}" data-g="f">Женский</button><button type="button" class="chip gd ${regGender==='m'?'on':''}" data-g="m">Мужской</button></div></div>`;
+
+/* --- ИИ: Gemini / Groq / OpenRouter --- */
+const aiBlock=()=>{const pv=ls.get('aura_prov')||'gemini';return`<h2>ИИ-стилист (бесплатно)</h2><div class="sc"><p class="m">Подключи любого из трёх бесплатных провайдеров: Gemini (Google AI Studio), Groq (console.groq.com) или OpenRouter (openrouter.ai). ИИ подбирает образы из твоих вещей, причёску и отвечает на любые вопросы. Фото (состав, селфи) читает только Gemini. Ключи хранятся только в этом браузере.</p><div style="height:10px"></div><div class="chips w">${[['gemini','Gemini'],['groq','Groq'],['openrouter','OpenRouter']].map(([k,l])=>`<button class="chip ${pv===k?'on':''}" data-prov="${k}">${l}</button>`).join('')}</div><div style="height:10px"></div>${pv==='gemini'?`<input id="p_g" type="password" placeholder="Ключ Gemini (AIza...)" value="${esc(ls.get('aura_gkey')||'')}" aria-label="Ключ Gemini">`:pv==='groq'?`<input id="p_q" type="password" placeholder="Ключ Groq (gsk_...)" value="${esc(ls.get('aura_grq')||'')}" aria-label="Ключ Groq"><div style="height:8px"></div><input id="p_qm" placeholder="Модель (по умолчанию llama-3.3-70b-versatile)" value="${esc(ls.get('aura_grqm')||'')}">`:`<input id="p_o" type="password" placeholder="Ключ OpenRouter (sk-or-...)" value="${esc(ls.get('aura_orr')||'')}" aria-label="Ключ OpenRouter"><div style="height:8px"></div><input id="p_om" placeholder="Модель (бесплатная, например meta-llama/llama-3.3-70b-instruct:free)" value="${esc(ls.get('aura_orrm')||'')}">`}<button class="btn o" style="margin-top:10px" data-act="savekey">Сохранить ключ</button><p class="m" style="margin-top:12px">${hasAI()?'ИИ включён.':'ИИ выключен, работают правила.'}</p></div>`};
+async function gemOA(prov,parts,{system,json=true}){const key=ls.get(prov==='groq'?'aura_grq':'aura_orr'),url=prov==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions',model=prov==='groq'?(ls.get('aura_grqm')||'llama-3.3-70b-versatile'):(ls.get('aura_orrm')||'meta-llama/llama-3.3-70b-instruct:free');
+ const ms=[];if(system)ms.push({role:'system',content:system});ms.push({role:'user',content:parts.map(p=>p.text||'').join('\n')});
+ const body={model,messages:ms,temperature:json?.4:0};if(json&&prov==='groq')body.response_format={type:'json_object'};
+ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(r.status===401?'неверный ключ '+(prov==='groq'?'Groq':'OpenRouter'):r.status===429?'превышен бесплатный лимит, подожди минуту':(j.error?.message||('HTTP '+r.status)));
+ const t=j.choices?.[0]?.message?.content||'';if(!t)throw new Error('пустой ответ');return t}
+function aiProv(parts){const pref=ls.get('aura_prov')||'gemini',g=ls.get('aura_gkey'),q=ls.get('aura_grq'),o=ls.get('aura_orr');
+ if(parts.some(p=>p.inlineData||p.inline_data)){if(g)return'gemini';throw new Error('фото читает только Gemini: добавь его ключ')}
+ if(pref==='groq'&&q)return'groq';if(pref==='openrouter'&&o)return'openrouter';if(g)return'gemini';if(q)return'groq';if(o)return'openrouter';return'gemini'}
+
+/* --- история и стилист --- */
+const ymd=(d=new Date())=>{const z=d.getTimezoneOffset();return new Date(d.getTime()-z*6e4).toISOString().slice(0,10)};
+const dayDiff=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+let curDay=null,curComp=null;
+const pairKey=c=>(c.top?c.top.id:0)+'-'+(c.bottom?c.bottom.id:0);
+function allHist(){const h=[...(U.hist||[])];Object.entries(U.cal||{}).forEach(([d,v])=>{if(v&&v.ids)h.push({d,ids:v.ids})});(U._virt||[]).forEach(v=>h.push(v));return h}
+function histItemUse(id){if(!U)return 0;const day=curDay||ymd();let n=0;allHist().forEach(h=>{if(h.d===day)return;const a=Math.abs(dayDiff(day,h.d));if(a>=1&&a<=3&&h.ids.includes(id))n++});return n}
+function histPenalty(c){if(!U)return 0;const day=curDay||ymd();let p=0;
+ allHist().forEach(h=>{if(h.d===day)return;const age=Math.abs(dayDiff(day,h.d));if(age<1||age>7)return;const k=(8-age)/7,pair=c.top&&c.bottom&&h.ids.includes(c.top.id)&&h.ids.includes(c.bottom.id),dr=c.top&&c.top.kind==='dress'&&h.ids.includes(c.top.id);if(pair||dr)p+=9*k;[c.top,c.bottom,c.shoes,c.bag].forEach(i=>{if(i&&h.ids.includes(i.id))p+=1.5*k})});
+ if(curComp&&U.cal)Object.entries(U.cal).forEach(([d,v])=>{if(d!==day&&v&&v.with===curComp&&v.pair===pairKey(c))p+=14});
+ return p}
+function extraScore(c,w,o,s){let v=-histPenalty(c);
+ c.main.forEach(i=>{if(i.season==='лето'&&w.t<=8)v-=4;if(i.season==='зима'&&w.t>=22)v-=5;if(i.season==='зима'&&w.t<=8)v+=1;if(i.season==='лето'&&w.t>=22)v+=1});
+ const dressy=o==='Свидание'||o==='Вечер',office=o==='Офис',casual=!o||['На каждый день','Учёба','Прогулка'].includes(o);
+ c.main.forEach(i=>{const st=i.style;if(!st)return;if(dressy&&st==='вечерний')v+=1.5;if(dressy&&st==='спорт')v-=2;if(office&&st==='классика')v+=1.5;if(office&&(st==='спорт'||st==='оверсайз'))v-=1.5;if(casual&&(st==='кэжуал'||st==='оверсайз'||st==='спорт'))v+=.5;if(o==='Учёба'&&st==='вечерний')v-=2});
+ const sh=c.shoes;
+ if(sh&&sh.sub==='кроссовки/кеды'&&((c.top&&c.top.kind==='dress')||(c.bottom&&c.bottom.kind==='skirt'))&&!['Прогулка','Учёба'].includes(o))v-=2.5;
+ if(sh&&sh.sub==='туфли/каблуки'&&(o==='Прогулка'||o==='Учёба'))v-=2;
+ if(sh&&sh.sub==='туфли/каблуки'&&w.rain)v-=1;
+ if(c.top&&c.top.kind==='dress'){if(dressy)v+=3;if(o==='Учёба'&&w.t<15)v-=1.5}
+ return v}
+function pickAcc(items,k,look,s){const acc=lookMain(look).map(i=>i.col).filter(g=>!isNeu(g));let ch=null,bs=-99;items.filter(i=>i.kind===k).forEach(i=>{const v=(isNeu(i.col)?1:0)+(acc.includes(i.col)?2:0)+Math.trunc(sScore(i.col,s)/3)-histItemUse(i.id)*2;if(v>bs){bs=v;ch=i}});return ch}
+function decorate(look,items,w,s,o,must){
+ if(w.t<=17||(w.rain&&w.t<=22)||(must&&must.kind==='outer')){const acc=lookMain(look).map(i=>i.col).filter(g=>!isNeu(g));let ch=null,bs=-99;
+  items.filter(i=>i.kind==='outer').forEach(i=>{let v=(isNeu(i.col)?1.5:0)+(acc.includes(i.col)?2:0)+sScore(i.col,s)/3;if(w.t<=8&&i.sub==='жилет')v-=3;if(w.t>=15&&i.sub==='кардиган')v-=.5;if((o==='Офис'||o==='Свидание'||o==='Вечер')&&(i.sub==='пиджак'||i.sub==='жакет'))v+=2;if(o==='Учёба'&&i.sub==='кардиган')v+=1;if(i.season==='лето'&&w.t<=10)v-=3;if(look.top&&i.col===look.top.col)v-=1.5;v-=histItemUse(i.id)*1.5;if(v>bs){bs=v;ch=i}});
+  if(must&&must.kind==='outer')ch=must;if(ch)look.outer=ch}
+ if(must&&must.kind==='belt')look.acc3=must;
+ else if(!look.acc3&&(look.bottom||(look.top&&look.top.kind==='dress'))){const bt=pickAcc(items,'belt',look,s);if(bt)look.acc3=bt}
+ ['acc1','acc2','acc3'].forEach(sl=>{const it=look[sl];if(!it||(must&&must.id===it.id)||!histItemUse(it.id))return;const alt=items.filter(i=>i.kind===it.kind&&i.id!==it.id&&!histItemUse(i.id)).sort((a,b)=>(sScore(b.col,s)+(isNeu(b.col)?1:0))-(sScore(a.col,s)+(isNeu(a.col)?1:0)))[0];if(alt)look[sl]=alt})}
+function recToday(r){if(!r||!r.look)return r;const ids=lookAll(r.look).map(i=>i.id);if(!ids.length)return r;const t=ymd();let h=U.hist.find(x=>x.d===t);if(!h){U.hist.push({d:t,ids});U.hist=U.hist.filter(x=>Math.abs(dayDiff(t,x.d))<=30);save()}else if(h.ids.join()!==ids.join()){h.ids=ids;save()}return r}
+let planCache={k:'',v:null};
+function planWeek(){const key=[seed,U.items.length,U.items.filter(i=>i.dirty).length,U.profile.season,U.profile.sub,U.profile.gender,U.hist.length,Object.keys(U.cal).length,JSON.stringify(week.map(w=>w&&w.t))].join('|');if(planCache.k===key)return planCache.v;
+ const out=[],virt=[];U._virt=virt;const t0=todayIdx(),base=Date.now();
+ for(let k=0;k<7;k++){const idx=(t0+k)%7,ds=ymd(new Date(base+k*864e5));curDay=ds;const r=canLook(avail())?buildLook(avail(),W(idx),seed,U.profile.season):null;out[idx]=r;if(r)virt.push({d:ds,ids:lookAll(r.look).map(i=>i.id)})}
+ curDay=null;U._virt=null;planCache={k:key,v:out};return out}
+function hairFor(look,w,o){if(!U||U.profile.gender==='m'||!U.profile.hair||!lookAll(look).length)return'';const{len:L,str:S}=U.profile.hair,top=look.top,neck=top&&top.neck||'',hat=look.acc3&&look.acc3.kind==='hat',lg=L==='длинные'||L==='средние';let name,why;
+ if(hat){name=lg?'низкий хвост или коса':'аккуратная укладка назад';why='шапка не мнёт объём, пряди не лезут в лицо'}
+ else if(neck==='открытые плечи'){name=lg?'высокий пучок или хвост':L==='каре'?'гладкая укладка с пробором':'укладка назад';why='открывает шею и линию плеч'}
+ else if(neck==='высокий воротник'){name=lg?'высокий пучок или коса':'лёгкие волны, убранные за уши';why='волосы не прижимаются воротником и не мнутся'}
+ else if(neck==='V-образный'){name=lg?'распущенные локоны или низкий хвост':'лёгкие волны';why='длинные пряди продолжают линию выреза'}
+ else if(neck==='круглый'){name=lg?'волны или локоны на плечах, либо коса':'объёмная укладка';why='мягко обрамляют лицо, вырез остаётся открытым'}
+ else if(o==='Свидание'||o==='Вечер'){name=lg?'локоны':'лёгкая укладка с объёмом';why='подходит к вечернему образу'}
+ else if(o==='Офис'){name=lg?'низкий пучок или гладкий хвост':'аккуратная укладка';why='собранно и не мешает работать'}
+ else{name=lg?'низкий хвост или свободная коса':'естественная укладка';why='удобно на весь день'}
+ if(w&&w.rain&&!/пучок|хвост|коса/.test(name)){name=lg?'коса или низкий пучок':'гладкая укладка';why='в дождь волосы не пушатся'}
+ if(S==='кудрявые')why+='; кудри лучше не расчёсывать, а взбить пальцами';
+ if(S==='прямые'&&/локоны/.test(name))name=name.replace('локоны','лёгкие волны плойкой');
+ if(S==='волнистые'&&/локоны/.test(name))name=name.replace('локоны','естественные волны');
+ return`Причёска: ${name}. ${cap(why)}.`}
+function layerNote(look,w){const p=[];if(look.top&&look.top.kind==='dress')p.push(`${look.top.name} — цельный образ, поэтому без отдельного верха и низа.`);if(look.outer)p.push(`Сверху ${look.outer.name.toLowerCase()}: второй слой по погоде (${w.known?w.t+'°':'прохладно'}).`);return p.join(' ')}
+function explain(look,w,o,s){let t=explain0(look,w,o,s);const l=layerNote(look,w);if(l)t+=' '+l;const h=hairFor(look,w,o);return h?t+' '+h:t}
+function fromIds(ids){try{return buildFromIds(ids,'').look}catch(e){return null}}
+function v3init(){const p=U.profile;if(!p.gender)p.gender='f';if(p.sub===undefined)p.sub=null;if(!p.hair)p.hair={len:'средние',str:'прямые'};if(!p.body)p.body={h:168,b:'средняя'};U.hist=U.hist||[];U.looks=U.looks||[];U.wish=U.wish||[];U.cal=U.cal||{};const n=Date.now();U.items.forEach(i=>{if(!i.added)i.added=n;if(!i.sub)i.sub=defSub(i)});U.hist=U.hist.filter(h=>Math.abs(dayDiff(ymd(),h.d))<=30)}
+function demoFill(){const add=(kind,name,mat,col,sub,style,extra={})=>U.items.push({id:U.nid++,kind,name,mat,col,sub,style,image:null,added:Date.now(),...extra});
+ add('outer','Чёрный пиджак','шерсть','чёрный','пиджак','классика');add('outer','Бежевый кардиган','кашемир','беж','кардиган','кэжуал');add('dress','Чёрное платье','хлопок','чёрный','платье','вечерний',{neck:'открытые плечи'});add('belt','Коричневый ремень','','коричневый','ремень','классика',{hard:'золото'});
+ U.items.forEach(i=>{if(!i.style)i.style=['Белая блуза','Чёрные брюки','Замшевые лоферы'].includes(i.name)?'классика':i.name==='Белые кроссовки'||i.name==='Джинсы'?'кэжуал':'кэжуал';if(i.kind==='top'&&!i.neck)i.neck=i.name==='Белая блуза'?'V-образный':'круглый';if(!i.season)i.season=/шарф|свитер|ботин/i.test(i.name)?'зима':'всесезон'});
+ const jw=U.items.find(i=>i.kind==='jewelry');if(jw&&!jw.hard)jw.hard='золото'}
+
+/* ===== v3: новые разделы ===== */
+const moreCards=()=>{const dead=deadList().length,c=(i,t,s,r,k)=>`<button class="li" data-go="${r}"><div class="ib ${k||''}">${ic(i,24)}</div><div><h3>${t}</h3><div class="m">${s}</div></div><span class="cv">${ic('chev',20)}</span></button>`;
+ return`<h2>Ещё в Aura</h2>`+c('cut','Конструктор «Собери сам»','Перетаскивай вещи на холсте и сохраняй свои образы','build')+c('face','Виртуальный манекен','Как образ сидит по росту и длинам','mq','b2')+c('spark','Идеи и сообщество','Готовые образы под твой цветотип, лайки, закладки','feed','b3')+c('plus','Список покупок','Недостающее из понравившихся образов: '+U.wish.filter(w=>!w.done).length,'wish')+c('pin','Чемодан в поездку','Город и даты: соберу 8–10 вещей, которые сочетаются','trip','b2')+c('check','Аналитика гардероба','Любимые вещи и «мёртвый груз»'+(dead?`: ${dead} шт.`:''),'stats','b3')+c('cal','Календарь образов','План на 2 недели, без повторов в одной компании','cal')};
+const moreV=moreCards;
+const miniPic=i=>`<div class="mini">${pic(i)}</div>`;
+const thumbHtml=(pieces,items)=>`<div class="thumb">${pieces.map(p=>{const it=items.find(i=>i.id==p.id)||p.it;return it?`<div style="left:${p.x}%;top:${p.y}%;width:${p.s}%;z-index:${p.z}">${pic(it)}</div>`:''}).join('')}</div>`;
+
+/* ---------- конструктор ---------- */
+let bld={pieces:[],sel:null,name:''};
+function buildV(){const L=U.items,sel=bld.pieces[bld.sel],bn=U.looks;
+ return back('Конструктор')+`<p class="m" style="margin:-6px 4px 12px">Нажми на вещь внизу, она появится на холсте. Тяни её пальцем, размер меняй ползунком, порядок слоёв кнопками.</p>
+ <div class="cv2" id="bcv">${bld.pieces.map((p,k)=>{const it=L.find(i=>i.id==p.id);return it?`<div class="bp ${bld.sel===k?'sel':''}" data-bp="${k}" style="left:${p.x}%;top:${p.y}%;width:${p.s}%;z-index:${p.z}">${pic(it)}</div>`:''}).join('')}${bld.pieces.length?'':'<div class="cvh">Холст пустой</div>'}</div>
+ ${sel?`<div class="sc" style="margin-top:10px"><label class="m" style="display:block;margin-bottom:6px">Размер: ${sel.s}%</label><input type="range" id="bsc" min="15" max="95" value="${sel.s}" style="padding:0;border:0;background:none"><div class="row" style="margin-top:10px"><button class="btn o" data-bz="up">Вперёд</button><button class="btn o" data-bz="down">Назад</button><button class="btn d" data-bz="del">Убрать</button></div></div>`:''}
+ <h2>Мои вещи</h2>${L.length?`<div class="chips">${L.map(i=>`<button class="mini mb" data-badd="${i.id}" aria-label="${esc(i.name)}">${pic(i)}</button>`).join('')}</div>`:'<p class="m">Сначала добавь вещи в гардероб.</p>'}
+ <h2>Сохранить образ</h2><div class="row"><input id="bnm" placeholder="Название образа" value="${esc(bld.name)}"><button class="btn ac fx" style="width:auto;padding:0 22px" data-act="bsave">Сохранить</button></div>
+ <button class="btn o" style="margin-top:8px" data-act="bclear">Очистить холст</button>
+ ${bn.length?`<h2>Мои образы</h2><div class="msn">${bn.map(l=>`<div class="sc">${thumbHtml(l.pieces,U.items)}<h3 style="margin:8px 0 6px">${esc(l.name)}</h3><div class="row"><button class="sm" data-bopen="${l.id}">Открыть</button><button class="sm" data-bpub="${l.id}">В ленту</button><button class="rb fx" style="background:var(--bg)" data-bdel="${l.id}" aria-label="Удалить">${ic('trash',16)}</button></div></div>`).join('')}</div>`:''}`}
+function setupBuild(){const cv=$('#bcv');if(!cv)return;
+ cv.querySelectorAll('.bp').forEach(el=>{el.onpointerdown=e=>{e.preventDefault();const k=+el.dataset.bp,p=bld.pieces[k],r=cv.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=p.x,oy=p.y;let moved=false;el.setPointerCapture(e.pointerId);
+  const mv=ev=>{moved=true;p.x=Math.max(-20,Math.min(100-p.s*.3,ox+(ev.clientX-sx)/r.width*100));p.y=Math.max(-10,Math.min(95,oy+(ev.clientY-sy)/r.height*100));el.style.left=p.x+'%';el.style.top=p.y+'%'};
+  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);const ch=bld.sel!==k;bld.sel=k;const mx=Math.max(...bld.pieces.map(q=>q.z));if(!moved&&p.z<mx){}if(ch||!moved)render()};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}});
+ const sc=$('#bsc');if(sc)sc.oninput=()=>{const p=bld.pieces[bld.sel];p.s=+sc.value;const el=cv.querySelector(`[data-bp="${bld.sel}"]`);if(el)el.style.width=p.s+'%';sc.previousElementSibling.textContent='Размер: '+p.s+'%'}}
+
+/* ---------- манекен ---------- */
+const skirtLen={'юбка мини':.3,'юбка миди':.65,'юбка макси':.95};
+function mqGeom(){const b=U.profile.body,h=Math.max(140,Math.min(200,+b.h||168)),bf=b.b==='худая'?.86:b.b==='пышная'?1.18:1,legLen=215+(h-168)*1.3,sw=44*bf,hw=40*bf+(b.b==='пышная'?5:0),shY=84,waistY=186,hipY=232,ankleY=hipY+legLen,vbH=ankleY+34;return{h,bf,legLen,sw,hw,shY,waistY,hipY,ankleY,vbH}}
+function mannequin(look){const g=mqGeom(),x=v=>v/200*100+'%',y=v=>v/g.vbH*100+'%',box=(l,xx,yy,w,hh,z,extra='')=>l?`<div class="mq-i" style="left:${x(xx)};top:${y(yy)};width:${x(w)};height:${y(hh)};z-index:${z};${extra}">${pic(l)}</div>`:'';
+ const body=`<svg viewBox="0 0 200 ${g.vbH}" class="mq-b"><g fill="#D9C2AE"><circle cx="100" cy="40" r="23"/><rect x="92" y="58" width="16" height="28" rx="6"/><path d="M${100-g.sw} ${g.shY} Q100 ${g.shY-14} ${100+g.sw} ${g.shY} L${100+g.hw+2} ${g.hipY} L${100-g.hw-2} ${g.hipY}Z"/><path d="M${100-g.sw} ${g.shY} L${100-g.sw-14} 200 L${100-g.sw-4} 204 L${100-g.sw+12} ${g.shY+30}Z"/><path d="M${100+g.sw} ${g.shY} L${100+g.sw+14} 200 L${100+g.sw+4} 204 L${100+g.sw-12} ${g.shY+30}Z"/><path d="M${100-g.hw-2} ${g.hipY} L${100-4} ${g.hipY} L${100-10} ${g.ankleY} L${100-g.hw+8} ${g.ankleY}Z"/><path d="M${100+g.hw+2} ${g.hipY} L${100+4} ${g.hipY} L${100+10} ${g.ankleY} L${100+g.hw-8} ${g.ankleY}Z"/></g></svg>`;
+ let o=body;const t=look.top,bt=look.bottom,sh=look.shoes,ot=look.outer;
+ if(t&&t.kind==='dress'){const len=t.sub==='платье'?.65:.95,end=g.hipY+g.legLen*len;o+=box(t,100-g.sw-8,g.shY-6,(g.sw+8)*2,end-g.shY+6,3)}
+ else{if(bt){if(bt.kind==='skirt'){const len=skirtLen[bt.sub]??.65;o+=box(bt,100-g.hw-10,g.waistY,(g.hw+10)*2,g.hipY-g.waistY+g.legLen*len,2)}else o+=box(bt,100-g.hw-6,g.waistY-4,(g.hw+6)*2,g.ankleY-g.waistY+4,2)}
+  if(t)o+=box(t,100-g.sw-12,g.shY-6,(g.sw+12)*2,g.hipY-g.shY+14,4)}
+ if(ot)o+=box(ot,100-g.sw-18,g.shY-8,(g.sw+18)*2,g.hipY-g.shY+(ot.sub==='кардиган'?40:16),5,'opacity:.93');
+ if(look.acc3&&look.acc3.kind==='belt')o+=box(look.acc3,100-g.hw-4,g.waistY-6,(g.hw+4)*2,18,6);
+ if(sh){const tall=sh.kind==='boots'&&/сапог/i.test(sh.name),hh=sh.kind==='boots'?(tall?g.legLen*.42:g.legLen*.16):26;o+=box(sh,100-46,g.ankleY-hh+22,92,hh+12,3)}
+ if(look.bag)o+=box(look.bag,100+g.sw+2,g.hipY-18,58,64,7);
+ [look.acc1,look.acc2,look.acc3].forEach(a=>{if(!a)return;if(a.kind==='hat')o+=box(a,66,2,68,36,8);else if(a.kind==='glasses')o+=box(a,76,32,48,18,8);else if(a.kind==='scarf')o+=box(a,76,60,48,44,8);else if(a.kind==='jewelry')o+=box(a,80,66,40,40,8)});
+ return`<div class="mq" style="aspect-ratio:200/${g.vbH}">${o}</div>`}
+function fitNotes(look){const n=[],t=look.top,b=look.bottom,sh=look.shoes,ot=look.outer;
+ if(t&&t.kind==='dress')n.push(t.sub==='платье'?'Платье до середины голени (миди): пропорции ровные, обувь на небольшом каблуке или лоферы удлинят ноги.':'Цельный комплект по всей длине ног: линия силуэта вытянутая.');
+ if(b&&b.kind==='skirt'){const m=b.sub==='юбка мини',mx=b.sub==='юбка макси';
+  if(m&&sh&&sh.kind==='boots'&&/сапог/i.test(sh.name))n.push('Мини и высокие сапоги: останется открытая полоска ног, в холод нужны плотные колготки.');
+  else if(m)n.push('Юбка мини открывает колени: в прохладную погоду добавь колготки.');
+  if(mx&&sh&&sh.sub==='кроссовки/кеды')n.push('Макси с кроссовками: спортивный акцент, подол не должен касаться земли.');
+  if(!m&&!mx)n.push('Миди заканчивается на середине голени: ботинки или лоферы смотрятся лучше всего.');
+  if(ot&&ot.sub==='кардиган'&&m)n.push('Длинный кардиган при мини скроет юбку: подбери короче или заправь.')}
+ if(b&&b.kind==='pants'&&sh)n.push(sh.kind==='boots'?'Брюки заправь в ботинки или оставь свободно ниже щиколотки.':'Брюки до щиколотки с этой обувью открывают ногу и вытягивают силуэт.');
+ if(ot&&ot.sub==='пиджак')n.push('Пиджак до бёдер: хорошо сочетается с любым низом.');
+ if(!n.length)n.push('Пропорции ровные: ничего не перекрывает и не обрезает силуэт.');return n}
+let mqSeed=0;
+function mqV(){const ok=canLook(avail()),r=ok?planWeek()[stDay]:null,p=U.profile;
+ return back('Манекен')+`<p class="m" style="margin:-6px 4px 12px">Схематичная примерка (2D): показывает длины и пропорции по твоему росту. Фотореалистичной 3D-модели здесь нет.</p>${dayStrip(stDay,true)}<div style="height:12px"></div>`+(r?`<div class="stage" style="--tn:${domTint(r.look)}">${mannequin(r.look)}</div><div class="sc" style="margin-top:10px"><h3 style="margin-bottom:6px">Посадка и длины</h3>${fitNotes(r.look).map(t=>`<p style="font-size:14.5px;margin:0 0 6px">• ${t}</p>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="reroll">${ic('refresh',20,2)}Другой образ</button><button class="btn o" data-go="profile">Мои параметры</button></div>`:`<div class="sc" style="padding:8px">${empty('hanger','Нужны вещи','Добавь верх или низ, и я примерю образ на манекен.','Добавить вещь','add')}</div>`)+bodyBlock()}
+
+/* ---------- идеи, сообщество, вишлист ---------- */
+const tokCol=(t,s)=>{const P=pal(s).p,warm=s===0||s===2;return t==='a1'?P[0]:t==='a2'?P[1]:t==='a3'?P[2]:t==='n'?(warm?'беж':'серый'):t==='n2'?(warm?'коричневый':'чёрный'):t};
+const IDEAS=[
+ {t:'Офис: жакет и брюки',occ:'Офис',st:'классика',g:'f',p:[['top','блуза','белый'],['outer','жакет','a1'],['pants','брюки','n2'],['shoes','лоферы/балетки','n2'],['bag','сумка','a2']]},
+ {t:'Универ: свитер и джинсы',occ:'Учёба',st:'кэжуал',g:'*',p:[['top','свитер','a1'],['pants','джинсы','синий'],['shoes','кроссовки/кеды','белый'],['bag','рюкзак','a2']]},
+ {t:'Свидание: платье и кардиган',occ:'Свидание',st:'вечерний',g:'f',p:[['dress','платье','a1'],['outer','кардиган','n'],['shoes','туфли/каблуки','n2'],['bag','клатч','a2'],['jewelry','украшение','золотой']]},
+ {t:'Вечер: костюм-двойка',occ:'Вечер',st:'вечерний',g:'f',p:[['dress','костюм-двойка','a2'],['shoes','туфли/каблуки','чёрный'],['bag','клатч','n2']]},
+ {t:'Прогулка: худи и юбка миди',occ:'Прогулка',st:'кэжуал',g:'f',p:[['top','худи','a2'],['skirt','юбка миди','n'],['shoes','кроссовки/кеды','белый'],['bag','сумка','a1']]},
+ {t:'Холодный день: свитер, макси, сапоги',occ:'На каждый день',st:'кэжуал',g:'f',p:[['top','свитер','a1'],['skirt','юбка макси','n'],['boots','ботинки/сапоги','a2'],['scarf','платок/шарф','a2'],['bag','сумка','n2']]},
+ {t:'База: футболка, джинсы, пиджак',occ:'На каждый день',st:'кэжуал',g:'*',p:[['top','футболка','белый'],['pants','джинсы','синий'],['outer','пиджак','n2'],['shoes','кроссовки/кеды','белый']]},
+ {t:'Весна: рубашка, брюки, кардиган',occ:'Прогулка',st:'классика',g:'*',p:[['top','рубашка','голубой'],['pants','брюки','n'],['outer','кардиган','a1'],['shoes','лоферы/балетки','n2'],['belt','ремень','коричневый']]},
+ {t:'Офис: рубашка, пиджак, брюки',occ:'Офис',st:'классика',g:'m',p:[['top','рубашка','белый'],['outer','пиджак','n2'],['pants','брюки','n2'],['shoes','лоферы/балетки','коричневый'],['belt','ремень','коричневый']]},
+ {t:'Свидание: рубашка и пиджак',occ:'Свидание',st:'вечерний',g:'m',p:[['top','рубашка','a1'],['outer','пиджак','n2'],['pants','брюки','n'],['shoes','лоферы/балетки','n2']]},
+ {t:'Холод: свитер и ботинки',occ:'Прогулка',st:'кэжуал',g:'m',p:[['top','свитер','a1'],['pants','джинсы','синий'],['boots','ботинки/сапоги','n2'],['scarf','платок/шарф','a2']]},
+ {t:'Спорт-кэжуал',occ:'Прогулка',st:'спорт',g:'*',p:[['top','футболка','белый'],['pants','спортивные брюки','n'],['shoes','кроссовки/кеды','a2'],['bag','рюкзак','n2']]}];
+function ideaParts(id,s){return id.p.map(([kind,sub,c],k)=>{const col=tokCol(c,s);return{kind,sub,col,id:-(k+1),name:`${sub} (${col})`}})}
+const ownsLike=p=>U.items.some(i=>i.kind===p.kind&&(!i.sub||i.sub===p.sub));
+function partsLook(parts){const l={};parts.forEach(p=>{if(p.kind==='top'||p.kind==='dress')l.top=p;else if(p.kind==='skirt'||p.kind==='pants')l.bottom=p;else if(p.kind==='boots'||p.kind==='shoes')l.shoes=p;else if(p.kind==='bag')l.bag=p;else if(p.kind==='outer')l.outer=p;else if(p.kind==='scarf')l.acc1=p;else if(p.kind==='jewelry'||p.kind==='glasses')l.acc2=p;else l.acc3=p});return l}
+const commGet=()=>ls.get('aura_comm')||[];
+function commSeed(){let c=commGet();if(c.length)return c;c=[{id:'d1',by:'Алия (пример)',season:2,style:'кэжуал',title:'Осенний универ',parts:[{kind:'top',sub:'свитер',col:'терракотовый'},{kind:'pants',sub:'джинсы',col:'синий'},{kind:'shoes',sub:'кроссовки/кеды',col:'белый'},{kind:'bag',sub:'рюкзак',col:'коричневый'}],likes:[],saves:[]},{id:'d2',by:'Мика (пример)',season:3,style:'классика',title:'Строгий офис',parts:[{kind:'top',sub:'блуза',col:'белый'},{kind:'outer',sub:'жакет',col:'чёрный'},{kind:'pants',sub:'брюки',col:'чёрный'},{kind:'shoes',sub:'лоферы/балетки',col:'чёрный'}],likes:[],saves:[]},{id:'d3',by:'Тимур (пример)',season:1,style:'кэжуал',title:'Лето, прогулка',parts:[{kind:'top',sub:'футболка',col:'голубой'},{kind:'pants',sub:'брюки',col:'беж'},{kind:'shoes',sub:'кроссовки/кеды',col:'белый'}],likes:[],saves:[]}];ls.set('aura_comm',c);return c}
+let feedTab='ideas',feedOcc='Все',feedMine=false;
+function feedV(){const s=U.profile.season,uid=acc.id,occs=['Все',...OCC.slice(1)];
+ const tabs=`<div class="chips w" style="margin-bottom:12px">${[['ideas','Идеи'],['comm','Сообщество'],['saved','Закладки']].map(([k,l])=>`<button class="chip ${feedTab===k?'on':''}" data-ftab="${k}">${l}</button>`).join('')}</div>`;
+ const card=(title,parts,meta,key,extra)=>{const miss=parts.filter(p=>!ownsLike(p));return`<div class="sc">${flat(partsLook(parts.map((p,k)=>({...p,id:-(k+1)}))),'100%')}<h3 style="margin:8px 0 2px">${esc(title)}</h3><p class="m" style="margin:0 0 8px">${meta}</p>${miss.length?`<p class="m" style="margin:0 0 8px;color:var(--warn)">Не хватает: ${miss.map(p=>p.sub+' ('+p.col+')').join(', ')}</p><button class="sm" data-fwish="${key}">В список покупок</button>`:`<p class="m" style="margin:0 0 4px;color:var(--ok)">Всё есть в твоём гардеробе</p>`}${extra||''}</div>`};
+ let body='';
+ if(feedTab==='ideas'){const L=IDEAS.filter(i=>(i.g==='*'||i.g===U.profile.gender)&&(feedOcc==='Все'||i.occ===feedOcc));body=`<div class="chips" style="margin-bottom:12px">${occs.map(o=>`<button class="chip ${feedOcc===o?'on':''}" data-focc="${o}">${o}</button>`).join('')}</div><p class="m" style="margin:0 4px 10px">Цвета подобраны под твою палитру: ${seaName(s).toLowerCase()}.</p><div class="msn">${L.map((id,k)=>card(id.t,ideaParts(id,s),id.occ+', '+id.st,'i'+IDEAS.indexOf(id))).join('')}</div>`}
+ else{const all=commSeed();let L=feedTab==='saved'?all.filter(p=>p.saves.includes(uid)):all;if(feedTab==='comm')L=L.filter(p=>(!feedMine||p.season===s));
+  body=(feedTab==='comm'?`<div class="chips w" style="margin-bottom:10px"><button class="chip ${feedMine?'on':''}" data-fmine="1">Только мой цветотип</button></div><div class="note" style="margin-bottom:12px"><div>Лента работает на этом устройстве: образы видят все профили, зарегистрированные здесь. Чтобы делиться с другими людьми, нужен сервер. Публикуй свои образы из конструктора кнопкой «В ленту».</div></div>`:'')+(L.length?`<div class="msn">${L.map(p=>{const mine=p.likes.includes(uid),sv=p.saves.includes(uid);return card(p.title,p.parts,`${esc(p.by)}, ${SEAS[p.season].n.toLowerCase()}, ${p.style}`,'c'+p.id,`<div class="row" style="margin-top:8px"><button class="sm ${mine?'on':''}" data-flike="${p.id}">♥ ${p.likes.length}</button><button class="sm ${sv?'on':''}" data-fsave="${p.id}">${sv?'В закладках':'В закладки'}</button></div>`)}).join('')}</div>`:empty('spark',feedTab==='saved'?'Закладок пока нет':'Пока пусто',feedTab==='saved'?'Нажми «В закладки» под понравившимся образом.':'Опубликуй свой образ из конструктора.'))}
+ return back('Идеи и сообщество')+tabs+body}
+function wishV(){const L=U.wish;return back('Список покупок')+`<div class="row"><input id="w_n" placeholder="Что докупить, например белая рубашка"><button class="btn ac fx" style="width:auto;padding:0 22px" data-act="wadd">Добавить</button></div>`+(L.length?`<div style="height:12px"></div>`+L.map(w=>`<div class="sc row" style="align-items:center"><button class="bx ${w.done?'on':''}" data-wdone="${w.id}" aria-label="Куплено" style="flex:none;width:32px;height:32px;border-radius:10px;border:2px solid var(--ac);background:${w.done?'var(--ac)':'none'};color:#fff;display:flex;align-items:center;justify-content:center">${w.done?ic('check',16,3):''}</button><div style="${w.done?'text-decoration:line-through;opacity:.55':''}"><h3>${esc(w.name)}</h3>${w.why?`<div class="m">${esc(w.why)}</div>`:''}</div><button class="rb fx" style="background:var(--bg)" data-wdel="${w.id}" aria-label="Удалить">${ic('trash',18)}</button></div>`).join('')+(L.some(w=>w.done)?`<button class="btn o" style="margin-top:12px" data-act="wclean">Убрать купленное</button>`:''):empty('plus','Список пуст','Добавляй сюда недостающие вещи из идей и сообщества: в магазине будешь точно знать, что искать.'))}
+
+/* ---------- чемодан ---------- */
+let trip={city:'',from:'',to:'',temp:'',busy:false,msg:'',res:null};
+function tripV(){const d0=new Date(Date.now()+864e5*3).toISOString().slice(0,10),d1=new Date(Date.now()+864e5*7).toISOString().slice(0,10),T=trip;
+ return back('Чемодан в поездку')+`<p class="m" style="margin:-6px 4px 14px">Укажи город и даты. Я проверю прогноз и соберу из твоего гардероба 8–10 вещей, которые сочетаются между собой.</p><div class="sc">${field('t_c','Город',T.city,'text','Например, Стамбул')}<label class="fl"><span>С</span><input id="t_f" type="date" value="${T.from||d0}"></label><label class="fl"><span>По</span><input id="t_t" type="date" value="${T.to||d1}"></label>${field('t_x','Средняя температура, если прогноза нет (по желанию)',T.temp,'number','Например, 12')}<button class="btn ac" data-act="tripgo" ${T.busy?'disabled':''}>${T.busy?'Собираю…':'Собрать чемодан'}</button>${T.msg?`<div class="note w" style="margin-top:10px"><div>${esc(T.msg)}</div></div>`:''}</div>`+(T.res?tripRes(T.res):'')}
+function capsule(items,days,s){const tmin=Math.min(...days.map(d=>d.tmin)),tmax=Math.max(...days.map(d=>d.tmax)),rain=days.some(d=>d.rain),avg=days.reduce((a,d)=>a+d.t,0)/days.length,w0={t:Math.round(avg),tmax,tmin,uv:3,rain,known:true};
+ let pool=items.filter(i=>!i.dirty&&!(i.season==='зима'&&tmax>=20)&&!(i.season==='лето'&&tmax<=12)&&!(warmM(i.mat)&&tmin>=22&&['top','skirt','pants'].includes(i.kind)));
+ const cnt={};combos(pool,w0,null,null,s).filter(c=>c.score>=5).forEach(c=>c.main.forEach(i=>cnt[i.id]=(cnt[i.id]||0)+1));
+ const take=(k,n,from=pool)=>from.filter(i=>k.includes(i.kind)).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).slice(0,n),cold=tmin<=12||avg<=14;
+ let set=[...take(['top'],3),...take(['skirt','pants'],3),...take(['dress'],1),...take(['boots','shoes'],2),...take(['bag'],1)];
+ if(cold||rain)set.push(...take(['outer'],1));if(tmin<=8)set.push(...take(['scarf'],1));if(tmax>=24)set.push(...take(['glasses'],1));
+ for(let n=0;n<3;n++){const used=new Set();combos(set,w0,null,null,s).filter(c=>c.score>=5).forEach(c=>c.main.forEach(i=>used.add(i.id)));const drop=set.filter(i=>['top','skirt','pants'].includes(i.kind)&&!used.has(i.id));if(!drop.length)break;set=set.filter(i=>!drop.includes(i));const rest=pool.filter(i=>!set.includes(i)&&['top','skirt','pants'].includes(i.kind)).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));drop.forEach(()=>{const x=rest.shift();if(x)set.push(x)})}
+ const pri=i=>['shoes','boots','bag','outer','scarf','glasses'].includes(i.kind)?1:0;
+ while(set.length>10){const drop=set.filter(i=>!pri(i)).sort((a,b)=>(cnt[a.id]||0)-(cnt[b.id]||0))[0]||set[set.length-1];set=set.filter(i=>i!==drop)}
+ const outfits=combos(set,w0,null,null,s).filter(c=>c.score>=5).length;
+ const virt=[];U._virt=virt;const looks=days.map((d,k)=>{curDay=d.date;const r=buildLook(set,d,k,s);virt.push({d:d.date,ids:lookAll(r.look).map(i=>i.id)});return{d,look:r.look}});curDay=null;U._virt=null;
+ return{set,outfits,looks,tmin,tmax,rain,w0}}
+function tripRes(r){return`<h2>Что взять: ${r.set.length} вещей</h2><div class="msn">${r.set.map(i=>`<div class="sc" style="padding:10px"><div class="mini" style="width:100%;height:auto;aspect-ratio:1">${pic(i)}</div><p style="margin:6px 0 0;font-size:13.5px">${esc(i.name)}</p></div>`).join('')}</div><div class="note ok" style="margin-top:12px"><div>Из этого набора получается ${r.outfits} сочетаний. Температура ${r.tmin}…${r.tmax}°${r.rain?', ожидаются осадки: обувь без замши':''}.</div></div><h2>Образы по дням</h2>`+r.looks.map(x=>`<div class="sc"><h3>${evDate(x.d.date)} <span class="m" style="font-weight:400">${x.d.t}°, ${esc(x.d.desc||'')}</span></h3>${flat(x.look,'60%')}<p class="m" style="margin-top:8px">${lookAll(x.look).map(i=>esc(i.name)).join(', ')}</p></div>`).join('')}
+async function tripGo(){const T=trip;T.city=$('#t_c').value.trim();T.from=$('#t_f').value;T.to=$('#t_t').value;T.temp=$('#t_x').value;if(!T.from||!T.to||T.to<T.from){T.msg='Проверь даты: «По» не может быть раньше «С».';return render()}
+ const n=dayDiff(T.to,T.from)+1;if(n>14){T.msg='Максимум 14 дней.';return render()}
+ if(!canLook(avail())){T.msg='В гардеробе нет вещей для набора.';return render()}
+ T.busy=true;T.msg='';render();let days=null,la=U.profile.lat,lo=U.profile.lon;
+ try{if(T.city){const g=await fetchJ(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(T.city)}&count=1&language=ru`,10000);if(!g.results||!g.results[0])throw new Error('город не найден');la=g.results[0].latitude;lo=g.results[0].longitude}
+  const ahead=dayDiff(T.to,ymd());if(ahead>15||dayDiff(T.from,ymd())<0)throw new Error('прогноз доступен только на 16 дней вперёд');
+  const j=await fetchJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max&timezone=auto&start_date=${T.from}&end_date=${T.to}`,12000),dl=j.daily;
+  days=dl.time.map((t,i)=>{const hi=Math.round(dl.temperature_2m_max[i]),lo2=Math.round(dl.temperature_2m_min[i]),c=dl.weather_code[i]||0;return{date:t,t:Math.round((hi*2+lo2)/3),tmax:hi,tmin:lo2,desc:wmoD(c),rain:wet(c)||(dl.precipitation_sum[i]||0)>=1,uv:Math.round(dl.uv_index_max[i]||0),known:true}})}
+ catch(e){const t=parseFloat(T.temp);if(isNaN(t)){T.busy=false;T.msg='Прогноз не получен ('+e.message+'). Впиши среднюю температуру в поле ниже и нажми снова.';return render()}
+  days=Array.from({length:n},(_,k)=>({date:ymd(new Date(new Date(T.from+'T12:00:00').getTime()+k*864e5)),t,tmax:t+3,tmin:t-3,desc:'по твоей температуре',rain:false,uv:3,known:true}));T.msg='Прогноза нет ('+e.message+'), использую твою температуру '+t+'°.'}
+ T.res=capsule(avail(),days,U.profile.season);T.busy=false;render()}
+
+/* ---------- аналитика ---------- */
+const DEADMS=90*864e5;
+function deadList(){const now=Date.now();return(U?U.items:[]).filter(i=>now-(i.last||i.added||now)>DEADMS)}
+let deadOpen=null;
+function styleDead(it){const w=W(todayIdx()),occs=[null,'Учёба','Свидание'],out=[],seen=new Set();for(let sd=0;sd<12&&out.length<3;sd++){const o=occs[out.length];curDay=null;const r=buildLook(avail().filter(i=>!i.dirty),w,sd,U.profile.season,o,it);const k=pairKey(r.look)+(r.look.shoes?r.look.shoes.id:'');if(seen.has(k)||!lookAll(r.look).some(x=>x.id===it.id))continue;seen.add(k);out.push({o,look:r.look,w})}return out}
+function statsV(){const L=U.items,s=U.profile.season,dead=deadList();if(!L.length)return back('Аналитика')+`<div class="sc" style="padding:8px">${empty('hanger','Пока нечего считать','Добавь вещи в гардероб.','Добавить вещь','add')}</div>`;
+ const groups={};L.forEach(i=>groups[GROUP[i.kind]]=(groups[GROUP[i.kind]]||0)+1);const mx=Math.max(...Object.values(groups)),inPal=L.filter(i=>sScore(i.col,s)>0||isNeu(i.col)).length,worn=[...L].filter(i=>i.wear).sort((a,b)=>b.wear-a.wear).slice(0,5);
+ return back('Аналитика гардероба')+`<div class="row"><div class="sc"><div class="big" style="font-size:40px;color:var(--ac)">${L.length}</div><div class="m">вещей</div></div><div class="sc"><div class="big" style="font-size:40px;color:var(--ac)">${Math.round(inPal/L.length*100)}%</div><div class="m">в твоей палитре</div></div></div><h2>По категориям</h2><div class="sc">${Object.entries(groups).map(([g,n])=>`<div class="bar2"><span>${g}</span><i style="width:${Math.round(n/mx*100)}%"></i><b>${n}</b></div>`).join('')}</div><h2>Чаще всего надеваешь</h2><div class="sc">${worn.length?worn.map(i=>`<div class="bar2"><span>${esc(i.name)}</span><i style="width:${Math.round(i.wear/worn[0].wear*100)}%"></i><b>${i.wear}</b></div>`).join(''):'<p class="m">Пока нет данных. Отмечай «Надела» на главной, и здесь появится статистика.</p>'}</div>
+ <h2>Мёртвый груз${dead.length?` (${dead.length})`:''}</h2>${dead.length?`<p class="m" style="margin:-4px 4px 10px">Не надевались больше 3 месяцев. Нажми на вещь: покажу 3 способа её носить.</p>`+dead.map(i=>`<div class="sc"><button class="li" style="padding:0;background:none;box-shadow:none" data-dead="${i.id}"><div class="ib">${pic(i)}</div><div><h3>${esc(i.name)}</h3><div class="m">${i.last?'Последний раз надета '+Math.round((Date.now()-i.last)/864e5)+' дн. назад':'Ни разу не надета, лежит '+Math.round((Date.now()-i.added)/864e5)+' дн.'}</div></div><span class="cv">${ic('chev',20)}</span></button>${deadOpen==i.id?styleDead(i).map(x=>`<div style="margin-top:10px"><p class="m">${x.o||'На каждый день'}</p>${flat(x.look,'55%')}</div>`).join('')||'<p class="m">Не получилось собрать образ: добавь вещи, которые с ней сочетаются.</p>':''}</div>`).join(''):`<div class="note ok"><div>Все вещи были в деле за последние 3 месяца.</div></div>`}`}
+
+/* ---------- календарь образов ---------- */
+function calGo(ds){const idx=evDay(ds),k=dayDiff(ds,ymd()),w=k>=0&&k<7?W(idx):mid,evs=U.events.filter(e=>e.date===ds),ev=evs[0],occ=ev?parseOcc(ev.title):null,comp=ev&&ev.with?ev.with:null;
+ if(!canLook(avail()))return false;curDay=ds;curComp=comp;const n=((U.cal[ds]&&U.cal[ds].n)||0)+1,r=buildLook(avail(),w,seed+n,U.profile.season,occ);curDay=null;curComp=null;
+ U.cal[ds]={ids:lookAll(r.look).map(i=>i.id),occ:occ||'',n,with:comp||'',pair:pairKey(r.look)};save();return true}
+function calV(){const t=Date.now();let h=back('Календарь образов')+`<div class="row" style="margin-bottom:12px"><button class="btn ac" data-act="calweek">${ic('spark',19,2)}Заполнить неделю</button><button class="btn o" data-act="calclear">Очистить</button></div>`;
+ for(let k=0;k<14;k++){const d=new Date(t+k*864e5),ds=ymd(d),idx=(todayIdx()+k)%7,w=k<7?W(idx):null,evs=U.events.filter(e=>e.date===ds),c=U.cal[ds],look=c?fromIds(c.ids):null;
+  h+=`<div class="sc"><div class="pr" style="align-items:center"><h3>${k===0?'Сегодня':k===1?'Завтра':evDate(ds)}</h3><span class="m">${w&&w.known?w.t+'°, '+esc(w.desc):'прогноз появится ближе'}</span></div>${evs.map(e=>`<div class="m" style="margin-top:4px">• ${esc(e.title)}${e.with?' (с: '+esc(e.with)+')':''}</div>`).join('')}${look?`<div style="margin-top:8px">${flat(look,'55%')}<p class="m" style="margin-top:6px">${lookAll(look).map(i=>esc(i.name)).join(', ')}</p></div>`:''}<div class="row" style="margin-top:10px"><button class="sm" data-calgo="${ds}">${look?'Другой образ':'Подобрать'}</button>${look?`<button class="sm" data-calclr="${ds}">Убрать</button>`:''}</div></div>`}
+ return h+`<p class="m" style="margin:12px 4px">События добавляются на экране «События». Если указать компанию, один и тот же верх и низ с ней не повторятся.</p>`}
+
+/* ---------- совместимость косметики ---------- */
+const CONFL=[[['Retinol'],['BHA','AHA','BPO'],'Ретинол с кислотами или бензоилпероксидом в один вечер сильно сушит и раздражает кожу. Раздели по разным вечерам.'],[['Retinol'],['Vitamin C'],'Витамин C лучше утром, ретинол вечером. В один вечер возможно раздражение.'],[['BPO'],['Vitamin C'],'Бензоилпероксид разрушает витамин C, эффект теряется.'],[['AHA'],['BHA'],'Две кислоты вместе перегружают барьер кожи. Выбери одну на вечер.'],[['Vitamin C'],['AHA','BHA'],'Витамин C с кислотами в одной рутине часто щиплет: раздели утро и вечер.']];
+function findConfl(list){const out=[],has=(p,tags)=>tags.some(t=>(p.acts||[]).includes(t));for(let a=0;a<list.length;a++)for(let b=a+1;b<list.length;b++)CONFL.forEach(([x,y,msg])=>{if((has(list[a],x)&&has(list[b],y))||(has(list[b],x)&&has(list[a],y)))out.push({a:list[a].name,b:list[b].name,msg})});return out}
+function compatToast(name){const l=findConfl(U.cosm.care);if(l.length)toast('«'+name+'»: есть конфликт активов, в плане развела по вечерам')}
+let cmp=new Set(),cmpRes=null;
+function compatV(){const L=U.cosm.care;return back('Совместимость средств')+`<p class="m" style="margin:-6px 4px 12px">Отметь средства, которые собираешься нанести в один вечер, и я проверю, не конфликтуют ли их активы.</p>`+(L.length?L.map(p=>`<button class="sea ${cmp.has(p.id)?'on':''}" data-cmp="${p.id}"><div style="flex:1"><h3>${esc(p.name)}</h3><div class="m">${(p.acts||[]).join(', ')||p.category}</div></div>${cmp.has(p.id)?`<span style="color:var(--ac)">${ic('check',22,2.4)}</span>`:''}</button>`).join('')+`<button class="btn ac" style="margin-top:12px" data-act="cmpgo">Проверить вечернюю рутину</button>`:empty('drop','Нет средств','Сначала добавь косметику в «Мою косметику».'))+(cmpRes?`<div class="sc" style="margin-top:14px"><h3>${cmpRes.c.length?'Найдены конфликты':'Конфликтов нет'}</h3>${cmpRes.c.map(x=>`<div class="note w" style="margin-top:8px"><div><b>${esc(x.a)} + ${esc(x.b)}</b><br>${x.msg}</div></div>`).join('')||'<p class="m" style="margin-top:6px">Выбранные активы можно использовать вместе.</p>'}${cmpRes.ai?`<div class="note" style="margin-top:8px"><div><b>Комментарий ИИ.</b> ${esc(cmpRes.ai)}</div></div>`:''}</div>`:'')}
+
+/* ---------- обработчики ---------- */
+function bind4(v){
+ v.querySelectorAll('[data-badd]').forEach(e=>e.onclick=()=>{const mz=bld.pieces.length?Math.max(...bld.pieces.map(p=>p.z))+1:1,k=bld.pieces.length;bld.pieces.push({id:+e.dataset.badd,x:20+(k%3)*12,y:8+(k%4)*14,s:42,z:mz});bld.sel=bld.pieces.length-1;render()});
+ v.querySelectorAll('[data-bz]').forEach(e=>e.onclick=()=>{const p=bld.pieces[bld.sel];if(!p)return;if(e.dataset.bz==='del'){bld.pieces.splice(bld.sel,1);bld.sel=null}else if(e.dataset.bz==='up')p.z=Math.max(...bld.pieces.map(q=>q.z))+1;else p.z=Math.min(...bld.pieces.map(q=>q.z))-1;render()});
+ v.querySelectorAll('[data-bopen]').forEach(e=>e.onclick=()=>{const l=U.looks.find(x=>x.id==e.dataset.bopen);if(l){bld={pieces:l.pieces.map(p=>({...p})),sel:null,name:l.name};render();toast('Образ открыт')}});
+ v.querySelectorAll('[data-bdel]').forEach(e=>e.onclick=()=>{U.looks=U.looks.filter(x=>x.id!=e.dataset.bdel);save();render()});
+ v.querySelectorAll('[data-bpub]').forEach(e=>e.onclick=()=>{const l=U.looks.find(x=>x.id==e.dataset.bpub);if(!l)return;const parts=l.pieces.map(p=>U.items.find(i=>i.id==p.id)).filter(Boolean).map(i=>({kind:i.kind,sub:i.sub||'',col:i.col}));if(!parts.length)return toast('В образе нет вещей');const c=commSeed();c.unshift({id:'u'+Date.now(),by:U.profile.name||'Я',season:U.profile.season,style:(U.items.find(i=>i.style)||{}).style||'кэжуал',title:l.name,parts,likes:[],saves:[]});ls.set('aura_comm',c);toast('Опубликовано в ленте этого устройства')});
+ v.querySelectorAll('[data-ftab]').forEach(e=>e.onclick=()=>{feedTab=e.dataset.ftab;render()});
+ v.querySelectorAll('[data-focc]').forEach(e=>e.onclick=()=>{feedOcc=e.dataset.focc;render()});
+ v.querySelectorAll('[data-fmine]').forEach(e=>e.onclick=()=>{feedMine=!feedMine;render()});
+ v.querySelectorAll('[data-flike]').forEach(e=>e.onclick=()=>{const c=commSeed(),p=c.find(x=>x.id==e.dataset.flike),u=acc.id;p.likes=p.likes.includes(u)?p.likes.filter(x=>x!==u):[...p.likes,u];ls.set('aura_comm',c);render()});
+ v.querySelectorAll('[data-fsave]').forEach(e=>e.onclick=()=>{const c=commSeed(),p=c.find(x=>x.id==e.dataset.fsave),u=acc.id;p.saves=p.saves.includes(u)?p.saves.filter(x=>x!==u):[...p.saves,u];ls.set('aura_comm',c);render()});
+ v.querySelectorAll('[data-fwish]').forEach(e=>e.onclick=()=>{const k=e.dataset.fwish;let parts,title;if(k[0]==='i'){const id=IDEAS[+k.slice(1)];parts=ideaParts(id,U.profile.season);title=id.t}else{const p=commSeed().find(x=>x.id==k.slice(1));parts=p.parts;title=p.title}const miss=parts.filter(p=>!ownsLike(p));let n=0;miss.forEach(p=>{const nm=cap(p.sub)+' ('+p.col+')';if(!U.wish.some(w=>w.name===nm&&!w.done)){U.wish.push({id:U.nid++,name:nm,why:'Из образа «'+title+'»',done:false});n++}});save();toast(n?'В списке покупок: +'+n:'Уже в списке покупок')});
+ v.querySelectorAll('[data-wdone]').forEach(e=>e.onclick=()=>{const w=U.wish.find(x=>x.id==e.dataset.wdone);w.done=!w.done;save();render()});
+ v.querySelectorAll('[data-wdel]').forEach(e=>e.onclick=()=>{U.wish=U.wish.filter(x=>x.id!=e.dataset.wdel);save();render()});
+ v.querySelectorAll('[data-dead]').forEach(e=>e.onclick=()=>{deadOpen=deadOpen==e.dataset.dead?null:e.dataset.dead;render()});
+ v.querySelectorAll('[data-calgo]').forEach(e=>e.onclick=()=>{if(!calGo(e.dataset.calgo))toast('Добавь вещи в гардероб');render()});
+ v.querySelectorAll('[data-calclr]').forEach(e=>e.onclick=()=>{delete U.cal[e.dataset.calclr];save();render()});
+ v.querySelectorAll('[data-cmp]').forEach(e=>e.onclick=()=>{const id=+e.dataset.cmp;cmp.has(id)?cmp.delete(id):cmp.add(id);cmpRes=null;render()})}
+async function act3(a){
+ if(a==='saveh'){const h=+$('#p_h').value;if(!(h>=140&&h<=210))return toast('Рост от 140 до 210 см'),true;U.profile.body.h=h;save();toast('Рост сохранён');render();return true}
+ if(a==='savekey'){const pv=ls.get('aura_prov')||'gemini',pairs={gemini:[['p_g','aura_gkey']],groq:[['p_q','aura_grq'],['p_qm','aura_grqm']],openrouter:[['p_o','aura_orr'],['p_om','aura_orrm']]}[pv];pairs.forEach(([id,k])=>{const x=$('#'+id);if(!x)return;const v=x.value.trim();if(v)ls.set(k,v);else ls.del(k)});toast('Сохранено');render();return true}
+ if(a==='bsave'){const n=$('#bnm').value.trim();bld.name=n;if(!bld.pieces.length)return toast('Холст пустой'),true;if(!n)return toast('Назови образ'),true;U.looks.push({id:U.nid++,name:n,pieces:bld.pieces.map(p=>({...p}))});save();toast('Образ сохранён');render();return true}
+ if(a==='bclear'){bld={pieces:[],sel:null,name:''};render();return true}
+ if(a==='wadd'){const n=$('#w_n').value.trim();if(!n)return true;U.wish.push({id:U.nid++,name:n,why:'',done:false});save();render();return true}
+ if(a==='wclean'){U.wish=U.wish.filter(w=>!w.done);save();render();return true}
+ if(a==='tripgo'){await tripGo();return true}
+ if(a==='calweek'){for(let k=0;k<7;k++)calGo(ymd(new Date(Date.now()+k*864e5)));render();toast('Неделя заполнена без повторов');return true}
+ if(a==='calclear'){U.cal={};save();render();return true}
+ if(a==='cmpgo'){const l=U.cosm.care.filter(p=>cmp.has(p.id));if(l.length<2){toast('Отметь минимум два средства');return true}cmpRes={c:findConfl(l),ai:''};render();
+  if(hasAI()){try{const t=await gem([{text:`Тип кожи: ${U.profile.skin}. Вечерняя рутина: ${l.map(p=>p.name+' ('+(p.acts||[]).join(', ')+')').join('; ')}. Оцени совместимость активов, коротко (до 2 предложений), по-русски. Верни JSON {"comment":"..."}`}],{system:'Ты косметолог-консультант. Не ставь диагнозов, при раздражении советуй обратиться к врачу.'});cmpRes.ai=parseJ(t).comment||'';render()}catch(e){}}return true}
+ return false}
+
+(function boot(){const id=ls.get('aura_ses'),a=(ls.get('aura_acc')||[]).find(x=>x.id===id);if(a)enter(a);render()})();
+(function nativeBack(){const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(!A)return;A.addListener('backButton',()=>{const d=document.querySelector('.sheet');if(d){d.remove();return}if(!acc||U&&U.onb)return A.exitApp();if(stack.length>1){goBack();return}if(route()!=='home'){go('home');return}A.exitApp()})})();
+</script></body></html>

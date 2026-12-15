@@ -1,0 +1,6 @@
+{
+  "appId": "com.aura.stylecare",
+  "appName": "Aura",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
